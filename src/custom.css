@@ -1,0 +1,316 @@
+/* ── Theme overrides (reveal.js white theme) ── */
+
+:root {
+  --r-background-color: #fafafa;
+  --r-main-font: 'Charter', 'Georgia', 'Times New Roman', serif;
+  --r-main-font-size: 24px;
+  --r-main-color: #1a1a2e;
+  --r-heading-font: 'Charter', 'Georgia', 'Times New Roman', serif;
+  --r-heading-color: #a51c30;
+  --r-heading-text-transform: none;
+  --r-heading1-size: 2.2em;
+  --r-heading2-size: 1.5em;
+  --r-heading-letter-spacing: -0.01em;
+  --r-link-color: #4a6fa5;
+}
+
+/* ── Heading decoration ── */
+
+.reveal h2 {
+  border-bottom: 2px solid rgba(165, 28, 48, 0.125);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+/* ── Slide content ── */
+
+.reveal .slides section {
+  text-align: left;
+  line-height: 1.75;
+}
+
+.reveal .slides section p {
+  margin-bottom: 0.6rem;
+}
+
+/* ── Title slide ── */
+
+.reveal .title-slide {
+  text-align: center;
+}
+
+.reveal .title-slide h1 {
+  color: #1a1a2e;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  border: none;
+}
+
+.reveal .title-slide .author {
+  font-size: 1.3em;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.reveal .title-slide .date {
+  font-size: 0.95em;
+  color: #777;
+  margin-top: 1rem;
+}
+
+/* ── TOC slide ── */
+
+.reveal .toc-slide {
+  text-align: center;
+}
+
+.reveal .toc-slide h2 {
+  color: #1a1a2e;
+  border-bottom-color: rgba(26, 26, 46, 0.125);
+}
+
+.reveal .toc-list {
+  list-style: none;
+  font-size: 1.3em;
+  line-height: 2.4;
+  display: inline-block;
+  text-align: left;
+  padding: 0;
+}
+
+.reveal .toc-list li {
+  color: #999;
+  transition: color 0.3s;
+}
+
+.reveal .toc-list li.toc-active {
+  color: #a51c30;
+  font-weight: 600;
+}
+
+.reveal .toc-list li::before {
+  content: counter(list-item, upper-roman) ". ";
+}
+
+/* ── Fragment transitions ── */
+
+.reveal .slides section .fragment {
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.reveal .slides section .fragment.visible {
+  transform: translateY(0);
+}
+
+/* ── Lists ── */
+
+.reveal .slides section ul,
+.reveal .slides section ol {
+  display: block;
+  margin: 0.8rem 0 0.8rem 1.6rem;
+}
+
+.reveal .slides section li {
+  margin-bottom: 0.45rem;
+}
+
+.reveal .proof-list li {
+  margin-bottom: 0.8rem;
+}
+
+.reveal .transition-text {
+  font-style: italic;
+  color: #555;
+  margin-top: 1rem;
+}
+
+/* ── Blocks: definition, theorem, example, question ── */
+
+.reveal .block {
+  margin: 1rem 0;
+  padding: 1rem 1.4rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+
+.reveal .block-title {
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  font-size: 1.05em;
+}
+
+.reveal .block.definition {
+  background: #f0f4f8;
+  border-color: #4a6fa5;
+}
+
+.reveal .block.definition .block-title {
+  color: #4a6fa5;
+}
+
+.reveal .block.theorem {
+  background: #fdf6f0;
+  border-color: #a51c30;
+}
+
+.reveal .block.theorem .block-title {
+  color: #a51c30;
+}
+
+.reveal .block.example {
+  background: #f0f8f4;
+  border-color: #2a7a4b;
+}
+
+.reveal .block.example .block-title {
+  color: #2a7a4b;
+}
+
+.reveal .block.question {
+  background: #f5f0f8;
+  border-color: #6a4fa5;
+}
+
+.reveal .block.question .block-title {
+  color: #6a4fa5;
+}
+
+/* ── Two-column layout ── */
+
+.reveal .two-col {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-top: 0.6rem;
+}
+
+.reveal .two-col-main {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.reveal .two-col-side {
+  flex: 0 0 auto;
+  max-width: 40%;
+  text-align: center;
+}
+
+.reveal .two-col-side .surface-image {
+  max-height: 300px;
+}
+
+.reveal .image-caption {
+  font-size: 0.8em;
+  color: #777;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ── K-group description list ── */
+
+.reveal .k-group-dl {
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .k-group-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.reveal .k-group-entry:last-child {
+  border-bottom: none;
+}
+
+.reveal .k-group-entry dt {
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: var(--r-heading-color);
+  font-size: 1.05em;
+  min-width: 5.5rem;
+}
+
+.reveal .k-group-entry dd {
+  margin: 0;
+  flex: 1;
+}
+
+.reveal .k-attr {
+  font-size: 0.88em;
+  color: #888;
+  margin-right: 0.3rem;
+}
+
+/* ── Math ── */
+
+.reveal .katex-display {
+  margin: 1rem 0;
+}
+
+/* ── Images ── */
+
+.reveal .surface-image {
+  max-height: 420px;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.reveal .image-placeholder {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.reveal .surface-sketch svg {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* ── Tables ── */
+
+.reveal .k-reg-table {
+  margin: 0.8rem auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.reveal .k-reg-table th,
+.reveal .k-reg-table td {
+  padding: 0.35rem 1rem;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.reveal .k-reg-table th {
+  background: #f0f4f8;
+  font-weight: 600;
+  color: #4a6fa5;
+}
+
+.reveal .k-reg-table .check {
+  color: #2a7a4b;
+  font-weight: 600;
+}
+
+.reveal .k-reg-table .cross {
+  color: #a51c30;
+}
+
+/* ── Code ── */
+
+.reveal code {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  background: #f0f0f0;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
