@@ -1,17 +1,45 @@
 <section>
-  <h2>Negative $K$-groups</h2>
-  <p>Bass extended $K$-theory to negative indices:</p>
-  $$K_{-1}(R),\; K_{-2}(R),\; K_{-3}(R),\; \ldots$$
-  <div class="fragment">
-    <div class="block theorem">
+  <section>
+    <h2>Negative $K$-groups</h2>
+    <p>Bass extended $K$-theory to negative indices:</p>
+    $$K_{-1}(R),\; K_{-2}(R),\; K_{-3}(R),\; \ldots$$
+    <div class="block definition fragment">
+      <div class="block-title">Definition</div>
+      <p>
+        \[K_{-1}(R):= \mathrm{coker}(K_0(R[t]) \oplus K_0(R[t^{- 1}]) \mapsto K_0(R[t, t^{-1}])).\]
+      </p>
+      <p>
+        Recursively define $K_{-n+1}(R)$ from $K_{-n}(R)$.
+      </p>
+    </div>
+    <div class="block theorem fragment">
       <div class="block-title">Key property</div>
       <p>
         If $R$ is <strong>regular</strong>, then
         $K_i(R) = 0$ for all $i &lt; 0$.
       </p>
     </div>
-  </div>
-  <p class="fragment">
-    Negative $K$-groups therefore <strong>measure singularities</strong>.
-  </p>
+  </section>
+  <section>
+
+    <p class="fragment">
+      Negative $K$-groups therefore <strong>measure singularities</strong>.
+    </p>
+    <br />
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 1rem; justify-items: center; align-items: center; margin-top: 1rem; width: 100%;">
+      <img class="fragment" src="/k-cusp.jpeg" alt="Cusp singularity" style="width: 100%; margin: 0;" />
+      <img class="fragment" src="/k-node.jpeg" alt="Node singularity" style="width: 100%; margin: 0;" />
+      <img class="fragment" src="/k-triple.jpeg" alt="Triple point singularity" style="width: 100%; margin: 0;" />
+      <img class="fragment" src="/k-snc.jpeg" alt="SNC singularity" style="width: 100%; margin: 0;" />
+    </div>
+  </section>
+  <section>
+    <div class="block theorem">
+      <div class="block-title">Theorem (Weibel)</div>
+      <p>
+        For a normal surface $\operatorname{Spec} R$,
+        \[K_{-1}(R) \cong \bigoplus_{\mathfrak{m}\in R_{\mathrm{sing}}} \operatorname{Cl}(\widehat{R}_\mathfrak{m})/\operatorname{Cl}(R)\]
+      </p>
+    </div>
+  </section>
 </section>

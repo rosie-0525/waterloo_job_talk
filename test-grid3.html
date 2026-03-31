@@ -1,0 +1,95 @@
+<section>
+  <style>
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: auto 50px auto 50px auto 50px auto 50px auto 50px auto;
+      grid-template-rows: auto 60px auto 60px auto;
+      align-items: center;
+      justify-items: center;
+      font-size: 1.2em;
+      margin-top: 2em;
+    }
+    .horiz-arrow { font-size: 1.5em; }
+    .vert-arrow { font-size: 1.5em; color: #d9534f; position: relative; }
+    .diag-arrow {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diag-arrow::after {
+      content: "↙";
+      position: absolute;
+      font-size: 1.5em;
+      color: #5cb85c;
+      transform: translate(-15px, -15px);
+    }
+    .label-left {
+      position: absolute;
+      right: 100%;
+      font-size: 0.5em;
+      color: #d9534f;
+      white-space: nowrap;
+      margin-right: 10px;
+      text-align: right;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  </style>
+  <div class="diagram-grid">
+    <!-- Row 1 -->
+    <div>$0\text{-}DB$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$1\text{-}DB$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$2\text{-}DB$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$3\text{-}DB$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$\dots$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$\lceil n/2 \rceil\text{-}DB$</div>
+
+    <!-- Row 2 -->
+    <div class="vert-arrow fragment" data-fragment-index="1">
+      <div class="label-left">
+        <div>Kovács'99</div>
+        <div>Saito'00</div>
+      </div>
+      $\Uparrow$
+    </div>
+    <div class="diag-arrow"></div>
+    <div class="vert-arrow fragment" data-fragment-index="2">$\Uparrow$</div>
+    <div class="diag-arrow"></div>
+    <div class="vert-arrow fragment" data-fragment-index="2">$\Uparrow$</div>
+    <div class="diag-arrow"></div>
+    <div class="vert-arrow fragment" data-fragment-index="2">$\Uparrow$</div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div class="vert-arrow" style="color: #d9534f;">$||$</div>
+
+    <!-- Row 3 -->
+    <div>$0\text{-}rat$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$1\text{-}rat$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$2\text{-}rat$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$3\text{-}rat$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$\dots$</div>
+    <div class="horiz-arrow">$\Longleftarrow$</div>
+    <div>$\lceil n/2 \rceil\text{-}rat$</div>
+
+    <!-- Row 4 -->
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div class="vert-arrow" style="color: #d9534f;">$||$</div>
+
+    <!-- Row 5 -->
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div>smooth</div>
+  </div>
+</section>

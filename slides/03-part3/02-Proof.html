@@ -1,0 +1,97 @@
+<section>
+  <h2>Du Bois invariants</h2>
+  
+  <div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 0.8em;">
+    <div>
+      <label for="m-db-input">$m$-Du Bois: $m = $</label>
+      <input type="number" id="m-db-input" min="-1" max="6" value="-1" style="width: 60px; font-size: 1em;">
+    </div>
+    <div>
+      <button id="steenbrink-btn" style="font-size: 1em; padding: 5px 10px; cursor: pointer;">Steenbrink vanishing</button>
+      <button id="lci-isolated-btn" style="font-size: 1em; padding: 5px 10px; cursor: pointer; margin-left: 10px;">lci, isolated</button>
+      <button id="lci-dim1-btn" style="font-size: 1em; padding: 5px 10px; cursor: pointer; margin-left: 10px;">lci, dim X_sing=1</button>
+      <button id="extra-vanishing-btn" style="font-size: 1em; padding: 5px 10px; cursor: pointer; margin-left: 10px;">extra vanishing</button>
+    </div>
+    <div>
+      <label for="t-reg-input">$t$-regular: $t = $</label>
+      <input type="number" id="t-reg-input" min="-7" max="6" value="-7" style="width: 60px; font-size: 1em;">
+    </div>
+  </div>
+
+  <table id="db-reg-table" style="margin: 0 auto; border-collapse: collapse; font-size: 0.7em;">
+    <thead>
+      <tr>
+        <th style="border-right: 2px solid #fff; border-bottom: 2px solid #fff;">$q \setminus p$</th>
+        <th>0</th>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+        <th>4</th>
+        <th>5</th>
+        <th>6</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th style="border-right: 2px solid #fff;">1</th>
+        <td id="cell-0-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{0}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-1-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{1}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-2-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{2}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-3-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{3}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-4-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{4}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-5-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{5}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-6-1" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{1} \underline{\Omega}^{6}$</span><span class="zero-content" style="display:none;">0</span></td>
+      </tr>
+      <tr>
+        <th style="border-right: 2px solid #fff;">2</th>
+        <td id="cell-0-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{0}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-1-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{1}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-2-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{2}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-3-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{3}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-4-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{4}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-5-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{5}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-6-2" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{2} \underline{\Omega}^{6}$</span><span class="zero-content" style="display:none;">0</span></td>
+      </tr>
+      <tr>
+        <th style="border-right: 2px solid #fff;">3</th>
+        <td id="cell-0-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{0}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-1-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{1}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-2-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{2}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-3-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{3}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-4-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{4}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-5-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{5}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-6-3" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{3} \underline{\Omega}^{6}$</span><span class="zero-content" style="display:none;">0</span></td>
+      </tr>
+      <tr>
+        <th style="border-right: 2px solid #fff;">4</th>
+        <td id="cell-0-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{0}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-1-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{1}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-2-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{2}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-3-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{3}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-4-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{4}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-5-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{5}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-6-4" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{4} \underline{\Omega}^{6}$</span><span class="zero-content" style="display:none;">0</span></td>
+      </tr>
+      <tr>
+        <th style="border-right: 2px solid #fff;">5</th>
+        <td id="cell-0-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{0}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-1-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{1}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-2-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{2}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-3-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{3}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-4-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{4}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-5-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{5}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-6-5" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{5} \underline{\Omega}^{6}$</span><span class="zero-content" style="display:none;">0</span></td>
+      </tr>
+      <tr>
+        <th style="border-right: 2px solid #fff;">6</th>
+        <td id="cell-0-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{0}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-1-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{1}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-2-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{2}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-3-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{3}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-4-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{4}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-5-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{5}$</span><span class="zero-content" style="display:none;">0</span></td>
+        <td id="cell-6-6" style="padding: 10px; border: 1px solid #555; text-align: center; width: 80px; height: 50px;"><span class="math-content">$\mathcal{H}^{6} \underline{\Omega}^{6}$</span><span class="zero-content" style="display:none;">0</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
