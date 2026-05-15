@@ -6,16 +6,16 @@
     <div class="block definition fragment">
       <div class="block-title">Definition</div>
       <p>
-        \[K_{-1}(R):= \mathrm{coker}(K_0(R[t]) \oplus K_0(R[t^{- 1}]) \mapsto K_0(R[t, t^{-1}])).\]
+        \[K_{-1}(R):= \mathrm{coker}(K_0(R[t]) \oplus K_0(R[t^{- 1}]) \to K_0(R[t, t^{-1}])).\]
       </p>
       <p>
         Recursively define $K_{-n+1}(R)$ from $K_{-n}(R)$.
       </p>
     </div>
     <div class="block theorem fragment">
-      <div class="block-title">Key property</div>
+      <div class="block-title">Key property (Quillen)</div>
       <p>
-        If $R$ is <strong>regular</strong>, then
+        If $R$ is Noetherian and <strong>regular</strong>, then
         $K_i(R) = 0$ for all $i &lt; 0$.
       </p>
     </div>
@@ -39,6 +39,12 @@
       <p>
         For a normal surface $\operatorname{Spec} R$,
         \[K_{-1}(R) \cong \bigoplus_{\mathfrak{m}\in R_{\mathrm{sing}}} \operatorname{Cl}(\widehat{R}_\mathfrak{m})/\operatorname{Cl}(R)\]
+      </p>
+    </div>
+    <div class="block remark fragment">
+      <div class="block-title">Remark</div>
+      <p>
+        This result is extended to more general threefolds (including threefolds with at worst isolated $cA_n$-singularities) by Kalck-Pavic-Shinder.
       </p>
     </div>
   </section>
