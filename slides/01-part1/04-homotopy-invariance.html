@@ -29,7 +29,7 @@
     <p class="transition-text">This fails for singular varieties:</p>
     <div class="fragment">
       <div class="block example">
-        <div class="block-title">Example (Bloch&ndash;Murthy, 1979)</div>
+        <div class="block-title">Example (Bloch&ndash;Murthy, Weibel)</div>
         <p>
           Let $X=(x^2+y^3+z^7=0)\subset \mathbb{C}^3$. Then
           $$K_0(X)\not\cong K_0(X\times \mathbb{A}^1).$$
@@ -38,7 +38,7 @@
     </div>
     <div class="fragment">
       <div class="block example">
-        <div class="block-title">Example (Weibel, 2001)</div>
+        <div class="block-title">Example (Weibel)</div>
         <p>
           Let $X=(x^2+y^3+z^7=0)\subset \mathbb{C}^3$. Then
           $$K_{-1}(X) \not\cong K_{-1}(X \times \mathbb{A}^1).$$
@@ -54,11 +54,16 @@
   </section>
   <section>
     <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;">
-      <img
-        src="/non-DB-surface.jpeg"
-        alt="The singular surface x² + y³ + z⁷ = 0"
-        style="max-height: 500px; width: auto; display: block; margin: 0 auto;"
-      />
+      <div style="position: relative; display: inline-block;">
+        <img
+          src="/non-DB-surface.jpeg"
+          alt="The singular surface x² + y³ + z⁷ = 0"
+          style="max-height: 500px; width: auto; display: block; margin: 0 auto;"
+        />
+        <div style="position: absolute; bottom: 8px; right: 8px; font-size: 0.4em; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.2); padding: 2px 4px; border-radius: 3px; line-height: 1;">
+          Image credit: Gemini-3-pro-image-preview
+        </div>
+      </div>
       <p style="font-size: 1.2em; margin-bottom: 0.5em;">The surface $x^2 + y^3 + z^7 = 0$</p>
     </div>
   </section>
@@ -66,9 +71,8 @@
     <div class="block theorem">
       <div class="block-title">Conjecture (Vorst)</div>
       <p>
-        If $X$ is an affine scheme, essentially of finite type over a field, such that
-        $$K_n(X \times \mathbb{A}^r) \cong K_n(X) \quad \forall\ r\ge 0 \text{ and } n\le \dim X+1,$$
-        then $X$ is regular.
+        If $X$ is an affine scheme essentially of finite type over a field, then
+        $$\mathbb{A}^1\text{-invariance of } K_n(X) \text{ for all } n \implies X \text{ is regular.}$$
       </p>
     </div>
     <p class="fragment">
@@ -76,15 +80,5 @@
       Corti&ntilde;as&ndash;Haesemeyer&ndash;Weibel and
       Kerz&ndash;Strunk&ndash;Tamme.
     </p>
-    <div class="fragment">
-      <div class="block theorem">
-        <div class="block-title">"Theorem" (S.)</div>
-        <p>
-          In very nice situations, if
-          $$K_2(X \times \mathbb{A}^r) \cong K_2(X) \quad \forall\, r\ge 0, $$
-          then $X$ is regular.
-        </p>
-      </div>
-    </div>
   </section>
 </section>

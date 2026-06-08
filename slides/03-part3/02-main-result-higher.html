@@ -5,7 +5,7 @@
       <div class="block theorem">
         <div class="block-title">Theorem (S.)</div>
         <p>
-          Let $X = \operatorname{Spec} R$ be affine of
+          Let $X$ be an affine complex variety of
           dimension $d$, and
           $s = \dim X_{\mathrm{sing}}$. Then
         </p>
@@ -21,26 +21,63 @@
               <li>$X$ is a local complete intersection;</li>
               <li>$\operatorname{depth} \mathcal{H}^0\underline{\Omega}_X^p \geq d-p$ for all $p \geq 0$.</li>
             </ul>
-            I f $X$ is $K_{-d+2m+1+s}$-regular, then it is pre-$m$-DB.
+            If $X$ is $K_{-d+2m+1+s}$-regular, then it is pre-$m$-DB.
           </li>
         </ol>
       </div>
     </div>
     <div class="block corollary fragment">
       <div class="block-title">Corollary</div>
-      <p>
-        If $X$ is a local complete intersection with isolated singularities, then
-      </p>
-      <p style="text-align: center;">
-        $m$-Du Bois $\iff$ $K_{-d+2m+2}$-regular $\iff$ $K_{-d+2m+1}$-regular
-      </p>
+      <div>
+        If $X$ is affine and a local complete intersection, then
+        <p style="text-align: center; margin-top: 1em; padding-bottom: 2em;">
+          $K_2\text{-regular} \implies$ 
+          <span style="position: relative; display: inline-block;">
+            pre-
+            <span class="fragment" style="position: absolute; left: 0; top: 50%; width: 100%; border-top: 0.15em solid #a51c30;"></span>
+          </span>          $m\text{-Du Bois for } m = \left\lfloor \frac{d-s+1}{2} \right\rfloor$
+          <span style="position: relative; display: inline-block;">
+            $\implies$
+            <span class="fragment" style="position: absolute; top: 2.2em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2; text-align: center;">
+              JKSY, MOPW,<br>MP, CDMO
+            </span>
+          </span>
+          $\text{smooth}.$
+        </p>
+      </div>
     </div>
   </section>
 
   <section>
     <h2>Local complete intersection with $\dim X_{\mathrm{sing}} = 0$</h2>
+    
+    <div class="block corollary" style="margin-bottom: 2rem;">
+      <div class="block-title">Corollary</div>
+      <p>
+        If $X$ is a local complete intersection with isolated singularities, then
+      </p>
+      <table style="margin: 0 auto; border: none; border-collapse: collapse;">
+        <tr>
+          <td style="text-align: right; border: none; padding: 0.2em 0.5em;">$m$-Du Bois</td>
+          <td style="text-align: center; border: none; padding: 0.2em 0.5em;">$\iff$</td>
+          <td style="text-align: left; border: none; padding: 0.2em 0.5em;">$K_{-d+2m+2}$-regular $\iff$ $K_{-d+2m+1}$-regular</td>
+        </tr>
+        <tr>
+          <td style="border: none;"></td>
+          <td style="text-align: center; border: none; padding: 0.2em 0.5em; padding-bottom: 2.5em;">
+            <span style="position: relative; display: inline-block;">
+              $\iff$
+              <span class="fragment" style="position: absolute; top: 2.2em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2; text-align: center;">
+                JKSY, MOPW,<br>MP, CDMO
+              </span>
+            </span>
+          </td>
+          <td style="text-align: left; border: none; padding: 0.2em 0.5em; padding-bottom: 2.5em;">$\tilde{\alpha}_X \geq m+r$</td>
+        </tr>
+      </table>
+    </div>
 
-    <div>
+    <div class="fragment">
       <p>
         $$
         \begin{array}{ccc}
@@ -61,7 +98,7 @@
 
   <section>
     <h2>$\dim X_{\mathrm{sing}} = 1$</h2>
-    <div>
+    <div class="block corollary">
       <p>
         $$
         \begin{array}{ccc}
