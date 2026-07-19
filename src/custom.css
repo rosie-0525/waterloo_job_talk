@@ -1,26 +1,32 @@
 /* ── Theme overrides (reveal.js white theme) ── */
 
 :root {
-  --r-background-color: #fafafa;
+  --paper: #fbfaf7;
+  --ink: #21212e;
+  --crimson: #a51c30;
+  --slate: #4a6fa5;
+  --muted: #8d887c;
+
+  --r-background-color: var(--paper);
   --r-main-font: 'Charter', 'Georgia', 'Times New Roman', serif;
   --r-main-font-size: 24px;
-  --r-main-color: #1a1a2e;
+  --r-main-color: var(--ink);
   --r-heading-font: 'Charter', 'Georgia', 'Times New Roman', serif;
-  --r-heading-color: #a51c30;
+  --r-heading-color: var(--ink);
   --r-heading-text-transform: none;
   --r-heading1-size: 2.2em;
   --r-heading2-size: 1.5em;
   --r-heading-letter-spacing: -0.01em;
-  --r-link-color: #4a6fa5;
+  --r-link-color: var(--slate);
 }
 
 /* ── Heading decoration ── */
 
 .reveal h2 {
-  border-bottom: 2px solid rgba(165, 28, 48, 0.125);
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.45rem;
   margin-bottom: 1.2rem;
   font-weight: 600;
+  border-bottom: 1px solid rgba(33, 33, 46, 0.16);
 }
 
 /* ── Slide content ── */
@@ -34,42 +40,76 @@
   margin-bottom: 0.6rem;
 }
 
-/* ── Title slide ── */
+/* ── Title & end slides ── */
 
-.reveal .title-slide {
+.reveal .slides section.title-slide,
+.reveal .slides section.end-slide {
   text-align: center;
 }
 
-.reveal .title-slide h1 {
-  color: #1a1a2e;
+.reveal .title-slide h1,
+.reveal .end-slide h1 {
+  color: var(--ink);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -0.02em;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   border: none;
 }
 
+.reveal .title-decor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 960px;
+  height: 700px;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.reveal .title-decor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.reveal .title-rule {
+  width: 3.2rem;
+  height: 1px;
+  border: 0;
+  background: rgba(33, 33, 46, 0.3);
+  margin: 2.1rem auto 1.9rem;
+}
+
 .reveal .title-slide .author {
-  font-size: 1.3em;
-  color: #333;
-  margin-bottom: 0.3rem;
+  font-size: 1.05em;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.5rem;
+}
+
+.reveal .title-slide .joint {
+  font-style: italic;
+  font-size: 0.9em;
+  color: #6b675d;
+  margin-bottom: 0;
 }
 
 .reveal .title-slide .date {
-  font-size: 0.95em;
-  color: #777;
-  margin-top: 1rem;
+  font-size: 0.75em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-top: 1.6rem;
 }
 
 /* ── TOC slide ── */
 
-.reveal .toc-slide {
+.reveal .slides section.toc-slide {
   text-align: center;
-}
-
-.reveal .toc-slide h2 {
-  color: #1a1a2e;
-  border-bottom-color: rgba(26, 26, 46, 0.125);
 }
 
 .reveal .toc-list {
@@ -79,20 +119,31 @@
   display: inline-block;
   text-align: left;
   padding: 0;
+  counter-reset: toc;
 }
 
 .reveal .toc-list li {
-  color: #999;
+  color: #a29d91;
   transition: color 0.3s;
+  counter-increment: toc;
 }
 
 .reveal .toc-list li.toc-active {
-  color: #a51c30;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .reveal .toc-list li::before {
-  content: counter(list-item, upper-roman) ". ";
+  content: counter(toc, upper-roman);
+  display: inline-block;
+  min-width: 2.2rem;
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  color: #b9b4a8;
+}
+
+.reveal .toc-list li.toc-active::before {
+  color: var(--crimson);
 }
 
 /* ── Fragment transitions ── */
@@ -133,14 +184,14 @@
 .reveal .block {
   margin: 1rem 0;
   padding: 1rem 1.4rem;
-  border-radius: 6px;
-  border-left: 4px solid;
+  border-radius: 0 4px 4px 0;
+  border-left: 3px solid;
 }
 
 .reveal .block-title {
   font-weight: 700;
   margin-bottom: 0.4rem;
-  font-size: 1.05em;
+  font-size: 1em;
 }
 
 .reveal .block.definition {
@@ -232,7 +283,7 @@
 .reveal .k-group-entry dt {
   flex: 0 0 auto;
   font-weight: 700;
-  color: var(--r-heading-color);
+  color: var(--crimson);
   font-size: 1.05em;
   min-width: 5.5rem;
 }
@@ -303,6 +354,28 @@
 
 .reveal .k-reg-table .cross {
   color: #a51c30;
+}
+
+/* ── Reveal chrome ── */
+
+.reveal .slide-number {
+  background: transparent;
+  font-family: var(--r-main-font);
+  font-size: 15px;
+  color: var(--muted);
+  right: auto;
+  left: 16px;
+  bottom: 12px;
+}
+
+.reveal .progress {
+  height: 3px;
+  color: var(--crimson);
+  background: rgba(33, 33, 46, 0.06);
+}
+
+.reveal .controls {
+  color: var(--crimson);
 }
 
 /* ── Code ── */
