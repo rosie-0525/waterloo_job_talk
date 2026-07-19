@@ -60,12 +60,21 @@
 .reveal .title-decor {
   position: absolute;
   left: 50%;
-  top: 50%;
+  /* The box must not extend below the slide text: Reveal centers via
+     slide.scrollHeight, which counts any downward (post-transform) box
+     overflow. So the box hangs upward from the vertical midpoint and
+     the SVG shifts its drawing 350px down internally — SVG ink
+     overflow doesn't affect scrollHeight. */
+  bottom: 50%;
   width: 960px;
   height: 700px;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
+  /* Cut the picture at the slide's bottom edge (the node tail extends
+     below it); the drawing sits 350px below the box, hence -350px.
+     Other sides stay unclipped for the gradient fades. */
+  clip-path: inset(-9999px -9999px -350px -9999px);
 }
 
 .reveal .title-decor svg {

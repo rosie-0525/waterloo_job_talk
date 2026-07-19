@@ -15,6 +15,11 @@
         </linearGradient>
       </defs>
 
+      <!-- Drawing shifted +350px: the svg box hangs above the slide midline
+           (see .title-decor) so the picture must be drawn one half-height
+           lower to land on the slide. -->
+      <g transform="translate(0 350)">
+
       <!-- nodal cubic y² = x²(x+1), node marked at the origin -->
       <g transform="translate(170 560) rotate(170)" opacity="0.1">
         <path
@@ -34,6 +39,8 @@
           d="M 336.4 -259.1 C 299.0 -215.9, 264.8 -180.0, 233.6 -150.0 C 202.5 -120.0, 174.4 -96.0, 149.5 -76.8 C 124.6 -57.6, 102.8 -43.2, 84.1 -32.4 C 65.4 -21.6, 49.8 -14.4, 37.4 -9.6 C 24.9 -4.8, 15.6 -2.4, 9.3 -1.2 C 3.1 -0.0, 0.0 -0.0, 0.0 -0.0 C 0.0 0.0, 3.1 0.0, 9.3 1.2 C 15.6 2.4, 24.9 4.8, 37.4 9.6 C 49.8 14.4, 65.4 21.6, 84.1 32.4 C 102.8 43.2, 124.6 57.6, 149.5 76.8 C 174.4 96.0, 202.5 120.0, 233.6 150.0 C 264.8 180.0, 299.0 215.9, 336.4 259.1" />
       </g>
       <circle cx="785" cy="180" r="3.5" fill="#4a6fa5" opacity="0.3" />
+
+      </g>
     </svg>
   </div>
 

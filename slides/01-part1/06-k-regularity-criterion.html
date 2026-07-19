@@ -16,7 +16,16 @@
       </p>
     </div>
     <div class="fragment" style="margin-top: 1em;">
-      <iframe data-src="https://macaulay2.math.gatech.edu/#home" width="100%" height="800px" style="border: 1px solid #ccc; border-radius: 8px; background: white;"></iframe>
+      <div class="sage-cell">
+        <script type="text/x-sage">
+singular.eval('LIB "bfun.lib";')
+singular.eval('ring r = 0,(x,y,z),dp;')
+singular.eval('poly f =;')
+singular.eval('list L = bfct(f);')
+print(singular.eval('L;'))
+print("minimal exponent of f: " + singular.eval('-L[1][1];'))
+        </script>
+      </div>
     </div>
   </section>
   <section>
@@ -82,7 +91,7 @@
       <ul>
         <li>
           $X$ is $K_{-d}$-regular
-          <span class="fragment" data-fragment-index="3" style="color: #4a6fa5;">(Holds in general by Cortiñas&ndash;Haesemeyer&ndash;Schlichting&ndash;Weibel)</span>
+          <span class="fragment" data-fragment-index="3" style="color: #4a6fa5;">(Holds in general by Cortiñas&ndash;Haesemeyer&ndash;Schlichting&ndash;Weibel and Kerz&ndash;Strunk&ndash;Tamme)</span>
         </li>
         <li class="fragment" data-fragment-index="1">
           $K_{-d+1}\text{-regular} \iff K_{-d+2}\text{-regular}$
