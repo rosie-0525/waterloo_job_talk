@@ -1,4 +1,4 @@
-<section>
+<section class="regularity-criterion">
   <h2>Regularity criterion</h2>
   <div class="block theorem">
     <div class="block-title">Conjecture (Vorst)</div>
@@ -8,11 +8,24 @@
       $X$ is regular.
     </p>
   </div>
-  <p class="fragment">
-    Known for varieties over <strong>perfect fields</strong> by
-    Corti&ntilde;as&ndash;Haesemeyer&ndash;Weibel and
-    Kerz&ndash;Strunk&ndash;Tamme.
+  <ul class="regularity-results">
+    <li class="fragment" data-fragment-index="0">
+      Known over <strong>perfect fields</strong>
+      (<span>Cortiñas–Haesemeyer–Weibel</span> and <span>Kerz–Strunk–Tamme</span>).
+    </li>
+  </ul>
+  <p class="fragment" data-fragment-index="1">
+    Haesemeyer–Weibel showed in characteristic zero
   </p>
+  <ul class="regularity-results">
+    <li class="fragment" data-fragment-index="1">
+      affine, $K_2$-regular $\Rightarrow$ <strong>normal</strong>.
+    </li>
+    <li class="fragment" data-fragment-index="2">
+      affine, local complete intersection, <span>$K_{p+1}$-regular</span>
+      <span>$\Rightarrow$ <strong>regular in codim $2p$</strong> for $p\geq 1$.</span>
+    </li>
+  </ul>
   <div class="fragment">
     <div class="block theorem">
       <div class="block-title">Theorem (S.)</div>
@@ -21,19 +34,14 @@
         $$\text{$K_2$-regular}
         \Rightarrow \text{regular}.$$
       </p>
+      <p class="fragment">This is optimal by the example of quadrics.</p>
     </div>
   </div>
-  <p class="fragment">
-    This is optimal:
-  </p>
-  <div class="fragment">
-    <div class="block example">
-      <div class="block-title">Example</div>
-      <p>
-        If $X$ is a simple normal crossing
-        divisor, then $X$ is
-        $K_1$-regular.
-      </p>
-    </div>
-  </div>
+  <aside class="notes">
+    <p>Taking p = 1 gives regularity in codimension 2 for a K₂-regular affine local complete intersection. This settles the surface case. In dimension d, the same argument gives regularity from Kₘ-regularity for m ≥ d/2 + 1. The theorem below removes the dependence on dimension.</p>
+    <strong>Sources</strong>
+    <ul>
+      <li><a href="https://arxiv.org/html/2501.01567v2">Haesemeyer–Weibel, K₂-regularity and normality, introduction and Theorems 0.1 and 0.3.</a></li>
+    </ul>
+  </aside>
 </section>

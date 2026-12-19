@@ -47,7 +47,6 @@
   text-align: center;
 }
 
-.reveal .title-slide h1,
 .reveal .end-slide h1 {
   color: var(--ink);
   font-weight: 700;
@@ -55,6 +54,44 @@
   letter-spacing: -0.02em;
   margin-bottom: 0;
   border: none;
+}
+
+.reveal .title-slide h1 {
+  margin: 0 0 1.2em;
+  font-weight: 400;
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+}
+
+.reveal .title-slide .title-sub {
+  display: block;
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--crimson);
+}
+
+.reveal .slides .title-slide p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.reveal .title-slide .author {
+  font-size: 1.4em;
+}
+
+.reveal .slides .title-slide .venue {
+  margin-top: 0.8em;
+  color: #555260;
+}
+
+.reveal .title-slide time {
+  display: block;
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+.reveal:has(.title-slide.present) .slide-number {
+  visibility: hidden;
 }
 
 .reveal .title-decor {
@@ -85,74 +122,565 @@
 }
 
 .reveal .title-rule {
-  width: 3.2rem;
-  height: 1px;
+  width: 4.5rem;
+  height: 2px;
   border: 0;
-  background: rgba(33, 33, 46, 0.3);
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--slate), var(--crimson));
+  opacity: 0.7;
   margin: 2.1rem auto 1.9rem;
 }
 
-.reveal .title-slide .author {
-  font-size: 1.05em;
-  color: var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  margin-bottom: 0.5rem;
+/* ── Roadmap ── */
+
+/* The labels and the curve share the 960 × 500 viewBox. */
+.reveal .roadmap-figure {
+  display: grid;
+  margin-top: 1.5em;
 }
 
-.reveal .title-slide .joint {
-  font-style: italic;
-  font-size: 0.9em;
-  color: #6b675d;
-  margin-bottom: 0;
+.reveal .roadmap-figure > * {
+  grid-area: 1 / 1;
 }
 
-.reveal .title-slide .date {
-  font-size: 0.75em;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  margin-top: 1.6rem;
+.reveal .roadmap-k { --accent: var(--crimson); }
+.reveal .roadmap-hodge { --accent: var(--slate); }
+
+.reveal .roadmap-figure path[pathLength] {
+  stroke: var(--accent);
+  stroke-width: 3;
 }
 
-/* ── TOC slide ── */
-
-.reveal .slides section.toc-slide {
-  text-align: center;
+.reveal .roadmap-figure .roadmap-guide {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
 }
 
-.reveal .toc-list {
+.reveal .roadmap-figure circle {
+  fill: var(--accent, var(--ink));
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+
+.reveal .roadmap-figure .current-stop {
+  r: 12px;
+  stroke-width: 4;
+}
+
+.reveal .slides section .roadmap-figure ol {
+  display: grid;
+  grid-template-columns: 376px 1fr;
+  column-gap: 64px;
+  grid-template-rows: 94px 94px;
+  align-content: space-between;
+  grid-auto-flow: column;
   list-style: none;
-  font-size: 1.3em;
-  line-height: 2.4;
-  display: inline-block;
-  text-align: left;
+  counter-reset: roadmap;
   padding: 0;
-  counter-reset: toc;
+  margin: 0;
+  text-align: center;
+  line-height: 1.4;
+  font-size: 0.94em;
 }
 
-.reveal .toc-list li {
-  color: #a29d91;
-  transition: color 0.3s;
-  counter-increment: toc;
+.reveal .slides section .roadmap-figure li {
+  margin: 0;
+  counter-increment: roadmap;
 }
 
-.reveal .toc-list li.toc-active {
-  color: var(--ink);
-  font-weight: 600;
+.reveal .roadmap-figure li:nth-child(odd) {
+  align-self: end;
 }
 
-.reveal .toc-list li::before {
-  content: counter(toc, upper-roman);
-  display: inline-block;
-  min-width: 2.2rem;
-  font-size: 0.72em;
-  letter-spacing: 0.08em;
-  color: #b9b4a8;
+.reveal .roadmap-figure h3 {
+  color: var(--accent, var(--ink));
+  font-size: 1.32em;
+  margin: 0 0 0.18em;
 }
 
-.reveal .toc-list li.toc-active::before {
-  color: var(--crimson);
+.reveal .roadmap-figure h3::before {
+  content: counter(roadmap, upper-roman) ". ";
+}
+
+.reveal .roadmap-figure .katex {
+  font-size: 1em;
+}
+
+.reveal .roadmap-figure ol:has([aria-current]) li:not([aria-current]) {
+  opacity: 0.62;
+}
+
+/* The opening chart and the section recaps share the same list. */
+.reveal .roadmap:not(.roadmap-atlas) :is(.chart-routes, .owl-question),
+.reveal .roadmap-atlas .roadmap-figure > svg:not(.chart-routes) {
+  display: none;
+}
+
+.reveal .slides section.roadmap-atlas {
+  padding: 0;
+  color: #352414;
+}
+
+/* Carry the parchment into the margins on any screen shape. */
+.reveal .slide-background.roadmap-atlas {
+  background-image: radial-gradient(ellipse, #ffe9c5 40%, #fff3db);
+  print-color-adjust: exact;
+}
+
+/* Let the chart fade into the canvas without fading the labels or routes. */
+.reveal .slides section.roadmap-atlas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/roadmap-chart.webp') center / 100% 100% no-repeat;
+  --edge: transparent 14px, rgb(0 0 0 / 10%) 32px, rgb(0 0 0 / 90%) 87px, black 110px;
+  mask-image:
+    linear-gradient(to right, var(--edge)), linear-gradient(to left, var(--edge)),
+    linear-gradient(to bottom, var(--edge)), linear-gradient(to top, var(--edge));
+  mask-composite: intersect;
+  print-color-adjust: exact;
+}
+
+.reveal .roadmap-atlas h2 {
+  position: absolute;
+  top: 23px;
+  width: 100%;
+  text-align: center;
+  color: inherit;
+  font-size: 46px;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  border: 0;
+}
+
+.reveal .roadmap-atlas .roadmap-figure {
+  margin: 0;
+  height: 700px;
+}
+
+.reveal .chart-routes path {
+  stroke: var(--accent, #6c391e);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 8;
+}
+
+.reveal .roadmap-atlas .roadmap-hodge {
+  --accent: #254d78;
+}
+
+.reveal .slides section.roadmap-atlas ol {
+  display: block;
+  position: relative;
+}
+
+.reveal .roadmap-atlas li {
+  position: absolute;
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+.reveal .roadmap-atlas li:nth-child(1) { left: 207px; top: 81px; }
+.reveal .roadmap-atlas li:nth-child(2) { left: 207px; top: 552px; }
+.reveal .roadmap-atlas li:nth-child(3) { left: 505px; top: 192px; }
+.reveal .roadmap-atlas li:nth-child(4) { left: 739px; top: 552px; }
+
+.reveal .roadmap-atlas h3 {
+  color: var(--accent, inherit);
+}
+
+.reveal .slides section.roadmap-atlas .owl-question {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  font-size: 36px;
+  width: 2.43em;
+  height: 2.1em;
+  padding: 0;
+  transform: translateX(-43%);
+}
+
+.reveal .roadmap-atlas .owl-question::before {
+  left: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal .roadmap.present .roadmap-figure path[pathLength] {
+    stroke-dasharray: 1;
+    animation: trace-roadmap 1.4s ease-in-out both;
+  }
+
+  @keyframes trace-roadmap {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* ── Roadmap, transit-map version ──
+   The 120 × 432 rail and the list share 108px rows, so each station sits
+   level with its label. Colours come from .roadmap-k / .roadmap-hodge. */
+
+.reveal .metro {
+  display: grid;
+  grid-template-columns: 120px auto;
+  column-gap: 30px;
+  width: fit-content;
+  margin: 1.4em auto 0;
+}
+
+.reveal .metro svg {
+  display: block;
+  overflow: visible;
+}
+
+.reveal .metro-line,
+.reveal .metro-track {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.reveal .metro-track {
+  stroke-dasharray: 7 6;
+  opacity: 0.55;
+}
+
+.reveal .metro-stop circle,
+.reveal .metro-stop rect {
+  fill: var(--paper);
+  stroke-width: 4;
+}
+
+.reveal .metro-stop circle {
+  stroke: var(--accent);
+}
+
+.reveal .metro-open rect {
+  stroke: var(--muted);
+  stroke-dasharray: 5 4;
+}
+
+.reveal .metro-stop text {
+  fill: var(--accent, var(--ink));
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.reveal .slides section .metro-stops {
+  display: grid;
+  grid-template-rows: repeat(4, 108px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.reveal .slides section .metro-stops li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+}
+
+.reveal .metro-stops h3 {
+  color: var(--accent, var(--ink));
+  font-size: 1.3em;
+  margin: 0;
+}
+
+.reveal .metro-stops .katex {
+  font-size: 1em;
+}
+
+/* The map draws itself: each station and its label arrive as the line
+   reaches them, then the dashed track opens toward IV. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal .roadmap-metro.present .metro-line {
+    stroke-dasharray: 1;
+    animation: trace-roadmap 1.1s ease-in-out 0.3s both;
+  }
+
+  .reveal .roadmap-metro.present .metro-line.roadmap-hodge {
+    animation-duration: 0.55s;
+    animation-delay: 0.85s;
+  }
+
+  .reveal .roadmap-metro.present .metro-track {
+    animation: metro-open 0.5s ease 1.5s both;
+  }
+
+  .reveal .roadmap-metro.present .metro-stop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: metro-stop 0.4s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+  }
+
+  .reveal .roadmap-metro.present .metro-stops li {
+    animation: metro-label 0.45s ease both;
+  }
+
+  .reveal .roadmap-metro.present :is(.metro-stop, .metro-stops li):nth-of-type(1) { animation-delay: 0.1s; }
+  .reveal .roadmap-metro.present :is(.metro-stop, .metro-stops li):nth-of-type(2) { animation-delay: 0.75s; }
+  .reveal .roadmap-metro.present :is(.metro-stop, .metro-stops li):nth-of-type(3) { animation-delay: 1.35s; }
+  .reveal .roadmap-metro.present :is(.metro-stop, .metro-stops li):nth-of-type(4) { animation-delay: 1.85s; }
+
+  @keyframes metro-open {
+    from { opacity: 0; }
+  }
+
+  @keyframes metro-stop {
+    from { opacity: 0; transform: scale(0.3); }
+  }
+
+  @keyframes metro-label {
+    from { opacity: 0; transform: translateX(-8px); }
+  }
+}
+
+/* ── Roadmap with the owl as guide ──
+   One slide (slides/01-part1/00a-roadmap-trail.html), shown four times;
+   main.js numbers the copies with data-leg. The opening (leg 0) builds up
+   one part per key press and ends with the owl flying to I. The returns
+   before parts II, III and IV (legs 1–3) show every part at once, and the
+   owl sets off for the next part: it flies from I to II, then walks along
+   the trails. The figure is 960 × 460; the SVG, the labels and the owl's
+   routes share its coordinates. A dot beside each label marks where the
+   owl stands: I (340, 100) and II (620, 100), whose trails meet at
+   III (480, 260), and a straight trail runs down to IV (480, 430). Each
+   label keeps 30px clear of its dot, room for the owl. */
+
+.reveal .roadmap-trail .trail {
+  position: relative;
+  height: 460px;
+}
+
+.reveal .roadmap-trail .trail > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+
+.reveal .roadmap-trail .trail-path {
+  stroke: var(--accent, var(--ink));
+  stroke-width: 3;
+  stroke-dasharray: 9 8;
+  stroke-linecap: round;
+}
+
+/* Only the opening draws its trails in. The returns repeat its markup,
+   mask ids included, so they leave the masks out. */
+.reveal .roadmap-trail:not([data-leg="0"]) .trail-path {
+  mask: none;
+}
+
+.reveal .roadmap-trail .trail-station {
+  fill: var(--accent, var(--ink));
+  stroke: var(--paper);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reveal .roadmap-trail .trail-station.is-open {
+  fill: var(--paper);
+  stroke: var(--ink);
+}
+
+/* the trails fade in place; only the labels rise */
+.reveal .slides section.roadmap-trail svg .fragment,
+.reveal .slides section.roadmap-trail .trail-owl.fragment {
+  transform: none;
+}
+
+.reveal .slides section.roadmap-trail .trail-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .slides section.roadmap-trail .trail-stops li {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.reveal .roadmap-trail .trail-stops h3 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--accent, var(--ink));
+}
+
+.reveal .roadmap-trail .trail-stops .katex {
+  font-size: 1em;
+}
+
+/* each label is pinned by the edge next to its dot, level with it */
+.reveal .roadmap-trail .trail-stop-1 { right: 650px; top: 81px; }
+.reveal .roadmap-trail .trail-stop-2 { left: 650px; top: 81px; }
+.reveal .roadmap-trail .trail-stop-2 h3 {
+  display: flex;
+  gap: 0.25em;
+  width: 310px;
+  white-space: normal;
+  text-wrap: balance;
+}
+.reveal .roadmap-trail .trail-stop-3 { left: 510px; top: 241px; }
+.reveal .roadmap-trail .trail-stop-4 { left: 510px; top: 411px; }
+
+/* The owl stands with its feet on a dot. Each copy sets the route it
+   travels, and it rests at the end of that route. */
+.reveal .roadmap-trail .trail-owl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 63px;
+  offset-anchor: 50% 67px;
+  offset-rotate: 0deg;
+  offset-distance: 100%;
+  offset-path: path('M420 40 Q350 40 340 100');
+}
+
+.reveal .roadmap-trail[data-leg="1"] .trail-owl {
+  offset-path: path('M340 100 C390 30 570 30 620 100');
+}
+
+.reveal .roadmap-trail[data-leg="2"] .trail-owl {
+  offset-path: path('M620 100 C615 175 510 210 480 260');
+}
+
+.reveal .roadmap-trail[data-leg="3"] .trail-owl {
+  offset-path: path('M480 260 L480 430');
+}
+
+.reveal .roadmap-trail .trail-owl svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.reveal .roadmap-trail :is(.to-body, .to-wing, .to-foot) {
+  transform-box: view-box;
+}
+
+.reveal .roadmap-trail .to-body { transform-origin: 32px 60px; }  /* between its feet */
+
+/* wings tucked against its sides unless it is flying */
+.reveal .roadmap-trail .to-wing { transform: var(--fold); }
+
+.reveal .roadmap-trail .to-wing-r {
+  transform-origin: 47px 43px;
+  --fold: translate(-5px, 0) rotate(56deg) scale(0.76);
+  --up: rotate(-34deg);
+  --down: rotate(22deg);
+}
+
+.reveal .roadmap-trail .to-wing-l {
+  transform-origin: 17px 43px;
+  --fold: translate(5px, 0) rotate(-56deg) scale(0.76);
+  --up: rotate(34deg);
+  --down: rotate(-22deg);
+}
+
+.reveal .roadmap-trail .to-foot-l { --lift-a: translate(1.5px, -2.5px); --lift-b: none; }
+.reveal .roadmap-trail .to-foot-r { --lift-a: none; --lift-b: translate(-1.5px, -2.5px); }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* opening: each trail draws itself in as it appears */
+  html:not(.print-pdf) .reveal .roadmap-trail[data-leg="0"]:has(.trail-path.roadmap-k.visible) .reveal-k,
+  html:not(.print-pdf) .reveal .roadmap-trail[data-leg="0"]:has(.trail-path.roadmap-hodge.visible) .reveal-h,
+  html:not(.print-pdf) .reveal .roadmap-trail[data-leg="0"]:has(.trail-path.trail-on.visible) .reveal-on {
+    stroke-dasharray: 1;
+    animation: trail-draw 1.1s ease-in-out both;
+  }
+
+  /* opening: the dots come with the trails, I and II as their trails set
+     off, III and IV as the trails reach them */
+  html:not(.print-pdf) .reveal .roadmap-trail[data-leg="0"] .trail-station.visible {
+    animation: trail-dot 0.35s ease-out both;
+  }
+
+  html:not(.print-pdf) .reveal .roadmap-trail[data-leg="0"] .trail-station.is-arrival.visible {
+    animation-delay: 0.95s;
+  }
+
+  /* opening, last key press: the owl flutters down onto I */
+  html:not(.print-pdf) .reveal .roadmap-trail .trail-owl.visible {
+    animation: trail-go 0.9s ease-out both;
+  }
+
+  html:not(.print-pdf) .reveal .roadmap-trail .trail-owl.visible .to-wing {
+    animation: to-flap 0.3s ease-in-out 3, to-fold 0.2s ease-out 0.9s forwards;
+  }
+
+  /* returns: after a beat the owl sets off. No trail joins I and II, so it
+     flies over from one to the other */
+  html:not(.print-pdf) .reveal .roadmap-trail.present[data-leg="1"] .trail-owl {
+    animation: trail-go 1.4s ease-in-out 0.6s both;
+  }
+
+  html:not(.print-pdf) .reveal .roadmap-trail.present[data-leg="1"] .to-wing {
+    animation: to-flap 0.28s ease-in-out 0.6s 5, to-fold 0.2s ease-out 2s forwards;
+  }
+
+  /* II → III and III → IV: it waddles along the trail */
+  html:not(.print-pdf) .reveal .roadmap-trail.present:is([data-leg="2"], [data-leg="3"]) .trail-owl {
+    animation: trail-go 1.26s ease-in-out 0.6s both;
+  }
+
+  html:not(.print-pdf) .reveal .roadmap-trail.present:is([data-leg="2"], [data-leg="3"]) .to-body {
+    animation: to-rock 0.42s ease-in-out 0.6s 3;
+  }
+
+  html:not(.print-pdf) .reveal .roadmap-trail.present:is([data-leg="2"], [data-leg="3"]) .to-foot {
+    animation: to-step 0.42s ease-in-out 0.6s 3;
+  }
+
+  @keyframes trail-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes trail-dot {
+    from { opacity: 0; transform: scale(0.2); }
+    60% { opacity: 1; transform: scale(1.3); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes trail-go {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+
+  @keyframes to-flap {
+    0%, 100% { transform: var(--down); }
+    50% { transform: var(--up); }
+  }
+
+  @keyframes to-fold {
+    from { transform: var(--down); }
+    to { transform: var(--fold); }
+  }
+
+  /* a rock over each foot in turn, as each foot lifts */
+  @keyframes to-rock {
+    0%, 50%, 100% { transform: none; }
+    25% { transform: translateY(-1.2px) rotate(6deg); }
+    75% { transform: translateY(-1.2px) rotate(-6deg); }
+  }
+
+  @keyframes to-step {
+    0%, 50%, 100% { transform: none; }
+    25% { transform: var(--lift-a); }
+    75% { transform: var(--lift-b); }
+  }
 }
 
 /* ── Fragment transitions ── */
@@ -164,6 +692,61 @@
 
 .reveal .slides section .fragment.visible {
   transform: translateY(0);
+}
+
+/* Layers stacked in one grid cell that replace each other step by step
+   (e.g. a formula changing in place): crossfade with no rise. Visibility
+   is transitioned too, so outgoing layers fade instead of vanishing. */
+.reveal .slides section .swap-stack {
+  display: grid;
+}
+
+.reveal .slides section .swap-stack > * {
+  grid-area: 1 / 1;
+}
+
+.reveal .slides section .swap-stack > .fragment {
+  transform: none;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+/* Construction worker ("Beyond lci" slide): when the empty .brick-cue
+   fragment is shown, the arm winds up about the shoulder (158,134) and
+   lobs the "?" brick (centered at 234,94, tilted -8°) into the gap on the
+   top row of the wall (centered at 342,174). The brick's final +8° undoes
+   its tilt, so it lands flush. */
+.reveal svg .brick-arm {
+  transform-origin: 158px 134px;
+}
+
+.reveal svg .brick-lob {
+  transform-origin: 234px 94px;
+}
+
+.reveal svg:has(.brick-cue.visible) .brick-arm {
+  animation: brick-arm-swing 1.4s ease-in-out forwards;
+}
+
+.reveal svg:has(.brick-cue.visible) .brick-lob {
+  animation: brick-lob 1.4s ease-in-out forwards;
+}
+
+@keyframes brick-arm-swing {
+  0%   { transform: rotate(0deg); }
+  22%  { transform: rotate(-15deg); }
+  40%  { transform: rotate(15deg); }
+  55%  { transform: rotate(45deg); }
+  100% { transform: rotate(35deg); }
+}
+
+@keyframes brick-lob {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  22%  { transform: translate(-11px, -13px) rotate(-15deg); }
+  40%  { transform: translate(7px, 15px) rotate(15deg); animation-timing-function: ease-out; }
+  62%  { transform: translate(60px, -40px) rotate(20deg); animation-timing-function: ease-in; }
+  84%  { transform: translate(108px, 80px) rotate(8deg); }
+  92%  { transform: translate(108px, 75px) rotate(8deg); }
+  100% { transform: translate(108px, 80px) rotate(8deg); }
 }
 
 /* ── Lists ── */
@@ -272,17 +855,39 @@
 
 /* ── K-group description list ── */
 
+/* Three columns, the group, who introduced it and what it measures, shared
+   by the rows through subgrid so that each column lines up. */
 .reveal .k-group-dl {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  column-gap: 0.9rem;
   margin: 0;
   padding: 0;
 }
 
 .reveal .k-group-entry {
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: baseline;
-  gap: 0.8rem;
+  align-content: center;
   padding: 0.5rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* The list is as tall as the picture with its caption beside it; the rows
+   share out the extra height, each with its line in the middle. */
+.reveal .two-col.k-group-cols {
+  align-items: stretch;
+}
+
+.reveal .k-group-cols .two-col-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal .k-group-cols .k-group-dl {
+  flex: 1;
 }
 
 .reveal .k-group-entry:last-child {
@@ -290,22 +895,236 @@
 }
 
 .reveal .k-group-entry dt {
-  flex: 0 0 auto;
   font-weight: 700;
   color: var(--crimson);
   font-size: 1.05em;
-  min-width: 5.5rem;
+  padding-right: 0.3rem;
 }
 
 .reveal .k-group-entry dd {
   margin: 0;
-  flex: 1;
+  white-space: nowrap;
 }
 
 .reveal .k-attr {
   font-size: 0.88em;
   color: #888;
-  margin-right: 0.3rem;
+}
+
+/* K_3, K_4, ⋮ stacked, with Quillen's line level with the middle */
+.reveal .k-group-entry.k-group-higher {
+  align-items: center;
+}
+
+/* fixed steps, whatever line boxes the math brings with it */
+.reveal .k-group-entry .k-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reveal .k-group-entry .k-stack > * {
+  height: 1.6em;
+  line-height: 1.6em;
+}
+
+.reveal .k-group-entry .k-stack > :last-child {
+  height: 1.2em;
+  line-height: 1.2em;
+  margin-top: -0.3em;
+}
+
+/* ── Mayer–Vietoris and the first negative group ──
+   The long exact sequence snakes down the slide, one degree per row.
+   Each object is centred on (--x, --y) in the 900 × 368 figure, and the
+   arrows are drawn in its SVG. */
+
+.reveal .mv-snake {
+  position: relative;
+  width: 900px;
+  height: 368px;
+  margin: 1.3em auto 0;
+}
+
+.reveal .mv-snake svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.reveal .mv-snake .mv-arrows {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reveal .mv-snake .mv-at {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  height: 50px;
+  margin: -25px 0 0 -160px;
+  white-space: nowrap;
+}
+
+.reveal .mv-snake .mv-label {
+  font-size: 0.8em;
+}
+
+.reveal .mv-snake .mv-question {
+  color: var(--crimson);
+}
+
+.reveal .mv-snake .mv-negative {
+  color: var(--slate);
+}
+
+.reveal .mv-snake .mv-extension {
+  width: 640px;
+  margin-left: -320px;
+  font-size: 0.95em;
+}
+
+/* Fade in place so the terms stay aligned with the arrows. */
+.reveal .slides section.mv-slide .fragment {
+  transform: none;
+  transition: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal .slides section.mv-slide .fragment {
+    transition: opacity 0.45s ease-in-out, visibility 0.45s;
+  }
+}
+
+/* ── Exceptional divisors and dual graphs (Dimension 2) ── */
+
+.reveal .surface-formula {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 1.2rem 0 0.4rem;
+  white-space: nowrap;
+}
+
+/* Keep the definition in the corner while its arrow follows E. */
+.reveal .surface-definition {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 3.05em);
+  color: var(--slate);
+  font-size: 0.86em;
+}
+
+.reveal .surface-formula .anno {
+  top: 0;
+  left: 90%;
+  height: 3.45em;
+  transform-origin: 50% 0;
+  transform: rotate(-140deg);
+}
+
+.reveal .surface-formula .swap-stack {
+  align-items: baseline;
+  text-align: right;
+}
+
+/* Make room for the weight-zero term on the final reveal. */
+.reveal .slides section .surface-weight.fragment {
+  color: var(--slate);
+  max-width: 0;
+  overflow: clip;
+  transform: none;
+  transition: max-width 0.3s ease, opacity 0.2s 0.2s;
+}
+
+.reveal .slides section .surface-weight.visible {
+  max-width: 11em;
+}
+
+.reveal .surface-examples {
+  display: grid;
+  row-gap: 1.4rem;
+  margin-top: 1.1rem;
+}
+
+.reveal .surface-example {
+  --example-color: var(--slate);
+  display: grid;
+  grid-template-columns: 355px 420px 1fr;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.reveal .surface-cusp {
+  --example-color: var(--crimson);
+}
+
+.reveal .surface-headings {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  text-align: center;
+  font-size: 0.82em;
+  color: #59554e;
+  margin-bottom: 0.25em;
+}
+
+.reveal .surface-equation {
+  grid-column: 1;
+  padding-left: 1rem;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.reveal .surface-type {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--example-color);
+  font-size: 0.92em;
+}
+
+.reveal .surface-type sub {
+  font-size: 0.73em;
+  line-height: 0;
+  vertical-align: -0.22em;
+}
+
+.reveal .surface-group {
+  color: var(--example-color);
+  text-align: center;
+  font-size: 0.88em;
+}
+
+.reveal .surface-example svg {
+  display: block;
+  width: 100%;
+}
+
+.reveal .surface-example path {
+  fill: none;
+  stroke: var(--example-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.reveal .exceptional-divisor circle {
+  fill: var(--ink);
+}
+
+.reveal .dual-graph circle {
+  fill: var(--paper);
+  stroke: var(--example-color);
+  stroke-width: 2.5;
 }
 
 /* ── Math ── */
@@ -333,6 +1152,408 @@
   width: 100%;
   height: auto;
   border-radius: 8px;
+}
+
+/* ── A long ⟺ of any length (src/iff-arrow.js) ──
+   Set its width. The height is KaTeX's \Longleftrightarrow at this font size
+   (0.56em at KaTeX's 1.21em); like KaTeX, each half clips one end of a
+   400em-long arrow, overlapping a little in the middle. */
+.reveal .iff-arrow {
+  position: relative;
+  display: inline-block;
+  width: 4em;
+  height: 0.678em;
+  vertical-align: middle;
+}
+
+.reveal .iff-arrow > span {
+  position: absolute;
+  inset-block: 0;
+  width: 50.2%;
+  overflow: hidden;
+}
+
+.reveal .iff-arrow > span:last-child {
+  right: 0;
+}
+
+.reveal .iff-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* ── The minimal exponent and K-regularity ── */
+
+.reveal .minimal-exponent .block {
+  padding: 0.55em 1em 0.45em;
+  color: black;
+}
+
+.reveal .exponent-criterion,
+.reveal .minimal-exponent .bernstein-identity {
+  margin: 0.4em 0;
+}
+
+/* A symmetric triangle: the two boxes hug a fixed middle column, so their
+   inner corners sit at ±(gap/2) from the centre, and the Hodge node sits
+   centred below. The diagonals run from just off those corners to just above
+   the Hodge text, so they are placed by their midpoint and angle. */
+.reveal .exponent-criterion {
+  --criterion-gap: 9em;
+  --link-x: 2.82em;     /* |x| of a diagonal's midpoint from the centre */
+  --link-y: 1.47em;     /* y of that midpoint below the boxes' row */
+  --link-angle: 38deg;
+  display: grid;
+  grid-template-columns: 1fr var(--criterion-gap) 1fr;
+  justify-items: center;
+  align-items: center;
+  font-size: 0.94em;
+  white-space: nowrap;
+}
+
+.reveal .criterion-alpha,
+.reveal .criterion-regular {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+}
+
+.reveal .criterion-alpha {
+  justify-self: end;
+}
+
+.reveal .criterion-regular {
+  justify-self: start;
+}
+
+.reveal .slides section .criterion-highlight.fragment {
+  position: absolute;
+  inset: -0.35em -0.4em;
+  color: var(--highlight-color, var(--crimson));
+  border: 2px solid currentColor;
+  transform: none;
+}
+
+.reveal .criterion-highlight > span {
+  position: absolute;
+  top: calc(100% + 0.35em);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9em;
+  line-height: 1.2;
+}
+
+/* Keep inline math from deepening the label's line box, so both labels share
+   a baseline. */
+.reveal .criterion-highlight > span .katex {
+  line-height: 1;
+}
+
+.reveal .criterion-alpha .criterion-highlight {
+  --highlight-color: var(--slate);
+}
+
+.reveal .exponent-hodge {
+  position: relative;
+  grid-column: 1 / -1;
+  padding-top: 2.5em;
+}
+
+.reveal .criterion-arrow {
+  display: flex;
+}
+
+/* as long as the \iff in the theorem's first statement, scaled to this font */
+.reveal .criterion-arrow .iff-arrow {
+  width: 2.15em;
+}
+
+.reveal .exponent-hodge .hodge-link {
+  position: absolute;
+  top: var(--link-y);
+  left: calc(50% - var(--link-x));
+  display: flex;
+  transform: translate(-50%, -50%) rotate(var(--link-angle));
+}
+
+.reveal .exponent-hodge .iff-arrow {
+  width: 2.9em;
+}
+
+.reveal .exponent-hodge .hodge-link:last-child {
+  left: calc(50% + var(--link-x));
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--link-angle)));
+}
+
+/* "For experts" and "Arithmetic" take turns in one grid cell. */
+.reveal .slides section .exponent-facts {
+  display: grid;
+  margin-top: 1em;
+  color: black;
+  line-height: 1.55;
+}
+
+.reveal .exponent-facts > * {
+  grid-area: 1 / 1;
+}
+
+.reveal .exponent-facts .exponent-detail {
+  font-size: 0.85em;
+  color: #606060;
+}
+
+.reveal .slides section .exponent-facts p {
+  margin: 0.35em 0;
+}
+
+.reveal .exponent-facts .bernstein-identity {
+  text-align: center;
+}
+
+.reveal .exponent-topic {
+  color: var(--slate);
+}
+
+/* The quadric and the real slice of its surface case */
+.reveal .quadric-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1em;
+  align-items: center;
+  margin: 1.2em 0;
+}
+
+.reveal .quadric-calculation {
+  display: grid;
+  gap: 1em;
+  line-height: 1.5;
+}
+
+.reveal .quadric-formula {
+  margin-top: 0.5em;
+  text-align: center;
+}
+
+.reveal .quadric-calculation > .quadric-formula {
+  margin: 0;
+}
+
+.reveal .quadric-calculation .fragment .quadric-formula {
+  margin-bottom: 0.5em;
+}
+
+.reveal .quadric-value {
+  color: var(--slate);
+}
+
+.reveal .quadric-cone {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85em;
+  color: #555260;
+}
+
+.reveal .quadric-cone svg {
+  width: 100%;
+  display: block;
+}
+
+.reveal .quadric-question {
+  border-top: 1px solid rgba(33, 33, 46, 0.16);
+  padding-top: 1em;
+}
+
+.reveal .slides .quadric-example .owl-question {
+  width: fit-content;
+  margin: 0 auto 0.4em;
+  font-size: 1.2em;
+}
+
+.reveal .regularity-criterion .regularity-results {
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.reveal .regularity-results li > span {
+  white-space: nowrap;
+}
+
+.reveal .regularity-criterion .block {
+  padding-block: 0.7rem;
+}
+
+.reveal .slides .regularity-criterion .block p {
+  margin-block: 0.35em;
+}
+
+.reveal .pre-definitions .block {
+  padding-block: 0.65rem;
+}
+
+.reveal .slides .pre-definitions .block p {
+  margin-block: 0.5rem;
+}
+
+.reveal .pre-takeaways {
+  line-height: 1.45;
+}
+
+.reveal .pre-filtrations {
+  color: var(--slate);
+  font-size: 0.88em;
+}
+
+/* ── Part I recap, before A^1-invariance ── */
+
+
+.reveal .k-recap .k-recap-lead {
+  margin: 2.2em 0 0;
+  font-size: 1.1em;
+}
+
+.reveal .k-recap .katex-display {
+  margin: 0.5em 0 0;
+  font-size: 1.15em;
+}
+
+.reveal .k-recap .katex-display,
+.reveal .k-recap .katex-display > .katex {
+  text-align: left;
+}
+
+.reveal .k-recap .k-recap-hope {
+  margin: 1.8em 0 0;
+  font-size: 1.1em;
+}
+
+/* the blue of the A^1-invariance slide's "behaves like a homotopy theory" */
+.reveal .k-recap .k-recap-hope strong {
+  color: #3173ac;
+}
+
+.reveal .k-recap .k-recap-question {
+  margin: 1.2em 0 0;
+  font-size: 1.25em;
+  font-style: italic;
+  color: var(--crimson);
+}
+
+/* Under the first example that fails, the surface x^2 + y^3 + z^7 = 0 and
+   then Weibel's K_{-1} example take turns in one grid cell. */
+.reveal .singular-slot {
+  display: grid;
+  margin-top: 0.8em;
+}
+
+.reveal .singular-slot > * {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.reveal .singular-slot .block {
+  margin-top: 0;
+}
+
+.reveal .singular-surface {
+  margin: 0;
+  text-align: center;
+}
+
+.reveal .singular-surface-frame {
+  position: relative;
+  display: inline-block;
+}
+
+.reveal .singular-surface img {
+  display: block;
+  max-height: 360px;
+  width: auto;
+  margin: 0;
+}
+
+.reveal .singular-surface .image-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.4em;
+  line-height: 1;
+}
+
+.reveal .singular-surface figcaption {
+  margin-top: 0.3em;
+  font-size: 0.9em;
+}
+
+/* the question closing the K-regularity slide sits in the bottom right corner
+   of the example box, the owl's feet on the box's bottom edge, so the owl
+   peeks up from that edge (its clip line is 1.965em below the question's top) */
+.reveal .k-reg-example {
+  position: relative;
+}
+
+.reveal .slides section .k-reg-example .k-reg-question {
+  position: absolute;
+  right: calc(1.4rem - 0.3em);
+  bottom: 0;
+  box-sizing: border-box;
+  height: 1.965em;
+  margin: 0;
+  /* the text sits 0.2em lower and 0.3em further right than usual beside the
+     owl; the owl itself stays put (padding doesn't move the ::before) */
+  padding: 0.2em 0 0 2.69em;
+}
+
+/* the question the examples raise, set off from them */
+.reveal .a1-question {
+  margin-top: 0.8em;
+  padding-top: 0.6em;
+  border-top: 1px solid rgba(33, 33, 46, 0.16);
+  color: #3173ac;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.reveal .a1-question .nowrap {
+  white-space: nowrap;
+}
+
+/* ── Part III recap ── */
+
+.reveal .condition-sequence {
+  margin-block: 1.8em;
+}
+
+.reveal .condition-sequence h3 {
+  font-size: 1.14em;
+  color: var(--sequence-color);
+}
+
+.reveal .two-sequences .k-regularity {
+  --sequence-color: var(--crimson);
+}
+
+.reveal .two-sequences .higher-db {
+  --sequence-color: var(--slate);
+}
+
+.reveal .sequence-strategy {
+  padding-top: 1em;
+  border-top: 1px solid rgba(33, 33, 46, 0.16);
+  font-size: 1.1em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.reveal .sequence-strategy strong {
+  color: var(--sequence-color);
+  white-space: nowrap;
 }
 
 /* ── Tables ── */
@@ -365,6 +1586,21 @@
   color: #a51c30;
 }
 
+/* Borderless column to the right of the table for "⇒ …" conclusions. */
+.reveal .k-reg-table th.k-reg-note,
+.reveal .k-reg-table td.k-reg-note {
+  border: none;
+  background: none;
+  text-align: left;
+  padding-left: 0.8rem;
+  white-space: nowrap;
+}
+
+/* reveal's theme drops the last row's bottom border; put it back on the real cells. */
+.reveal .k-reg-table tbody tr:last-child td:not(.k-reg-note) {
+  border-bottom: 1px solid #ddd;
+}
+
 /* ── Reveal chrome ── */
 
 .reveal .slide-number {
@@ -395,4 +1631,1092 @@
   padding: 0.1rem 0.3rem;
   border-radius: 3px;
   font-size: 0.92em;
+}
+
+/* ── Why study singularities? ── */
+
+.reveal .slides section.why-singularities > ul,
+.reveal .slides section .approach-goals {
+  margin: 0.7em 0 0.8em 1.25em;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+
+.reveal .why-singularities li::marker,
+.reveal .approach-goals li::marker {
+  color: var(--crimson);
+}
+
+.reveal .singularity-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2em;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.reveal .singularity-examples > .fragment {
+  font-size: 0.94em;
+}
+
+.reveal .singularity-examples svg {
+  display: block;
+  width: 90%;
+  margin: 0 auto 0.55em;
+  color: var(--ink);
+}
+
+.reveal .motion-equation {
+  margin-bottom: 0.7em;
+  font-size: 0.95em;
+}
+
+/* Part II reprises the two smooth examples before comparing their limits. */
+.reveal .smooth-to-singular .singularity-examples {
+  margin-top: 1.25em;
+  gap: 0;
+}
+
+.reveal .smooth-to-singular figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.reveal .smooth-to-singular figure + figure {
+  border-left: 1px solid rgba(33, 33, 46, 0.14);
+}
+
+.reveal .smooth-to-singular h3 {
+  font-size: 1.12em;
+  margin-bottom: 0.45em;
+  color: var(--slate);
+}
+
+.reveal .smooth-to-singular figcaption {
+  font-size: 0.94em;
+}
+
+.reveal .smooth-to-singular .limit-equation {
+  margin-top: 0.4em;
+}
+
+.reveal .slides section.smooth-to-singular .common-singularity {
+  margin: 1em 0 0;
+  padding-top: 0.8em;
+  border-top: 1px solid rgba(33, 33, 46, 0.16);
+  text-align: center;
+  font-size: 1.18em;
+  line-height: 1.3;
+}
+
+.reveal .common-singularity strong {
+  color: var(--slate);
+}
+
+/* ── "How do we study singularities?" (intro) ── */
+
+.reveal .slides section .approach-goals,
+.reveal .slides section .surface-question {
+  margin: 0 0 0 73px;
+  padding: 0;
+}
+
+/* Reserve the same space in both stages so Reveal keeps the slide centered. */
+.reveal .approach-stages {
+  --comparison-height: 340px;
+  display: grid;
+  grid-template-rows: auto var(--comparison-height);
+}
+
+.reveal .approach-stages > .approach-goals {
+  grid-area: 1 / 1;
+  transform: translateY(var(--comparison-height));
+}
+
+.reveal .surface-comparison.visible + .approach-goals {
+  transform: translateY(0);
+}
+
+.reveal .slides section .surface-comparison.fragment {
+  grid-area: 1 / 1 / 3 / 2;
+  transform: none;
+  transition: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal .approach-stages > .approach-goals {
+    transition: transform 1.1s ease-in-out 0.2s;
+  }
+
+  .reveal .slides section .surface-comparison.fragment {
+    transition: opacity 0.25s ease 1.1s, visibility 0.25s 1.1s;
+  }
+
+  .reveal .slides section .surface-comparison.fragment.visible {
+    transition-delay: 0s;
+  }
+
+  .reveal .slides section .approach-map.fragment.visible {
+    transition-delay: 1.05s;
+  }
+}
+
+.reveal .surface-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  margin: 0.35em auto 1em;
+  max-width: 820px;
+}
+
+.reveal .surface-pair figure {
+  margin: 0;
+}
+
+.reveal .surface-pair img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 0.25em;
+  mix-blend-mode: multiply;
+}
+
+.reveal .slides section .surface-question {
+  font-size: 24px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* ── Question owl (math51 deck.css `.question`) ──
+   A wise owl, head tilted, eyes rolled up towards a blue "?". The owl's body
+   lines up with the text of the bullet above, and the question follows it.
+   When the question appears the owl peeks up from behind the line (clipped
+   at its feet), ears and eyes first, looks left and right and blinks, then
+   pops all the way up and lands with a squish; the "?" springs up over its
+   head with a wiggle, and the owl blinks again ("Peekaboo"). The owl
+   (::before) and the "?" (::after) share one 74 × 64 box.
+   Their last frames are the drawing as it is (print, reduced motion). */
+
+.reveal .slides section .owl-question {
+  position: relative;
+  padding-left: 2.39em;
+}
+
+.reveal .owl-question::before,
+.reveal .owl-question::after {
+  content: '';
+  position: absolute;
+  left: -0.39em; /* the drawing's left margin, so the body starts at the text edge */
+  top: -0.1em;
+  width: 2.43em;
+  height: 2.1em;
+  pointer-events: none;
+}
+
+.reveal .owl-question::before {
+  transform-origin: 43% 88%; /* just above its feet */
+  /* closed eyes (hidden, size 0, except while blinking) over the owl */
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><g transform='rotate(-11 32 38)' stroke='%2314213d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><circle cx='24' cy='29' r='8.8' fill='%23c2702a' stroke='none'/><circle cx='40' cy='29' r='8.8' fill='%23c2702a' stroke='none'/><path d='M18.5 28.5Q24 33.5 29.5 28.5M34.5 28.5Q40 33.5 45.5 28.5' fill='none'/><path d='M29.5 35H34.5L32 40Z' fill='%23f6c445' stroke-width='1.5'/></g></svg>") center / 0 0 no-repeat,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><g transform='rotate(-11 32 38)' stroke='%2314213d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M12 40C12 25 14 13 16 8L24.5 16.5C29 15 35 15 39.5 16.5L48 8C50 13 52 25 52 40C52 54 44 61 32 61C20 61 12 54 12 40Z' fill='%23c2702a'/><ellipse cx='32' cy='47' rx='11.5' ry='11' fill='%23f5dfc0' stroke='none'/><path d='M26 44q2 2.4 4 0M34 44q2 2.4 4 0M30 50q2 2.4 4 0' fill='none' stroke='%23c2702a' stroke-width='1.5'/><circle cx='24' cy='29' r='7.6' fill='%23fff'/><circle cx='40' cy='29' r='7.6' fill='%23fff'/><circle cx='26' cy='27.4' r='3.5' fill='%2314213d' stroke='none'/><circle cx='42' cy='27.4' r='3.5' fill='%2314213d' stroke='none'/><circle cx='27.2' cy='26.2' r='1.1' fill='%23fff' stroke='none'/><circle cx='43.2' cy='26.2' r='1.1' fill='%23fff' stroke='none'/><path d='M29.5 35H34.5L32 40Z' fill='%23f6c445' stroke-width='1.5'/><path d='M23 62v-2.5M26 62v-2.5M38 62v-2.5M41 62v-2.5' fill='none'/></g></svg>") center / 100% 100% no-repeat;
+}
+
+.reveal .owl-question::after {
+  transform-origin: 84.5% 36%; /* the foot of the "?" */
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><path d='M57.77 10.39Q57.77 5.92 62.50 5.92Q67.23 5.92 67.23 10.22Q67.23 12.97 64.39 14.17Q62.50 15.03 62.50 16.75' fill='none' stroke='%233b6ea8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='62.50' cy='20.19' r='2.31' fill='%233b6ea8'/></svg>") center / 100% 100% no-repeat;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.print-pdf) .reveal .owl-question.fragment.visible::before {
+    animation:
+      owl-q-peek 2.2s both,
+      owl-q-blink 2.2s;
+  }
+
+  html:not(.print-pdf) .reveal .owl-question.fragment.visible::after {
+    animation: owl-q-spring 2.2s both;
+  }
+}
+
+/* The clip keeps a fixed horizon at the owl's feet (0.035em above the box's
+   bottom) while it moves: its bottom inset is always the downward shift plus
+   0.035em. Peeks (0.45s), looks left and right, pops up (1.2s), squish, rest. */
+@keyframes owl-q-peek {
+  0% {
+    transform: translate(0, 2.1em) scale(1, 1);
+    clip-path: inset(0 0 2.135em 0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  20.455% {
+    transform: translate(0, 0.95em) scale(1, 1);
+    clip-path: inset(0 0 0.985em 0);
+    animation-timing-function: ease-in-out;
+  }
+  29.545% {
+    transform: translate(-0.06em, 0.95em) scale(1, 1);
+    animation-timing-function: ease-in-out;
+  }
+  38.636% {
+    transform: translate(0.06em, 0.95em) scale(1, 1);
+    animation-timing-function: ease-in-out;
+  }
+  45.455% {
+    transform: translate(0, 0.95em) scale(1, 1);
+    clip-path: inset(0 0 0.985em 0);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  54.545% {
+    transform: translate(0, -0.14em) scale(0.94, 1.08);
+    clip-path: inset(0 0 0.035em 0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  60.455% {
+    transform: translate(0, 0) scale(1.08, 0.92);
+    animation-timing-function: ease-in-out;
+  }
+  65.909% {
+    transform: translate(0, 0) scale(0.98, 1.02);
+    animation-timing-function: ease-in-out;
+  }
+  70.909%,
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+    clip-path: inset(0 0 0.035em 0);
+  }
+}
+
+/* two blinks: while peeking, and after the "?" has landed */
+@keyframes owl-q-blink {
+  0%,
+  30.909%,
+  85% {
+    background-size: 0 0, 100% 100%;
+    animation-timing-function: step-end;
+  }
+  25.455%,
+  79.545% {
+    background-size: 100% 100%, 100% 100%;
+    animation-timing-function: step-end;
+  }
+}
+
+/* the "?" springs up from its foot (1.25s), overshoots, and wiggles to rest */
+@keyframes owl-q-spring {
+  0%,
+  56.818% {
+    opacity: 0;
+    transform: translateY(0.25em) rotate(0deg) scale(0);
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  58.364% { opacity: 1; }
+  66.091% {
+    transform: translateY(-0.06em) rotate(-14deg) scale(1.25);
+    animation-timing-function: ease-in-out;
+  }
+  72.273% {
+    transform: translateY(0) rotate(12deg) scale(0.94);
+    animation-timing-function: ease-in-out;
+  }
+  78.455% {
+    transform: translateY(0) rotate(-7deg) scale(1.04);
+    animation-timing-function: ease-in-out;
+  }
+  84.636% {
+    transform: translateY(0) rotate(3deg) scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  90.818%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* `.owl-hop`: the original math51 arrival, so that not every question owl
+   moves alike. The owl hops up from below, stretched, lands on its feet
+   (squashed) and settles; then the "?" pops up over its head, from its
+   place (math51 grows that layer from 84% 20%). */
+.reveal .owl-question.owl-hop::before {
+  transform-origin: 43% 97%; /* its feet */
+}
+
+.reveal .owl-question.owl-hop::after {
+  transform-origin: 84% 20%;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.print-pdf) .reveal .owl-question.owl-hop.fragment.visible::before {
+    animation: owl-q-hop 1.1s both;
+  }
+
+  html:not(.print-pdf) .reveal .owl-question.owl-hop.fragment.visible::after {
+    animation: owl-q-ask 1.4s both;
+  }
+}
+
+@keyframes owl-q-hop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.55em) scale(0.85, 0.7);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-0.28em) scale(0.94, 1.08);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  48% {
+    transform: translateY(0) scale(1.1, 0.88);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+  }
+  64% {
+    transform: translateY(-0.04em) scale(0.97, 1.03);
+    animation-timing-function: ease-in-out;
+  }
+  80%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes owl-q-ask {
+  0%,
+  55% {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  75% {
+    transform: scale(1.18);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* `.owl-look-around`: "Look around" (option 4 of the owl motions). The owl
+   pops in and looks at you, glances left, then right, puzzled; turns back to
+   you, settles and blinks slowly; then looks up as the "?" springs out and
+   perks up. Its eyes lead and its head follows, drifting rather than freezing
+   between turns.
+   Moving pupils need a box of their own, so this owl is an element,
+   <span class="owl-q-figure"><span></span></span>, first in the question: the
+   figure is the owl without pupils, its child the pupils (moving within the
+   figure, so they stay in the eyes), its ::after the lids, which the blink
+   uncovers from the top along the tilt of the head, like lids coming down,
+   and its ::before the lashes of the closed eyes, shown only while the lids
+   are shut. The moves are
+   transforms and opacity, which the browser composites smoothly.
+   Without the animation (print, reduced motion) it is the usual drawing. */
+.reveal .owl-question.owl-look-around::before {
+  content: none;
+}
+
+.reveal .owl-q-figure {
+  position: absolute;
+  left: -0.39em;
+  top: -0.1em;
+  width: 2.43em;
+  height: 2.1em;
+  pointer-events: none;
+  transform-origin: 43% 88%; /* just above its feet */
+  isolation: isolate; /* lashes over lids over pupils */
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><g transform='rotate(-11 32 38)' stroke='%2314213d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M12 40C12 25 14 13 16 8L24.5 16.5C29 15 35 15 39.5 16.5L48 8C50 13 52 25 52 40C52 54 44 61 32 61C20 61 12 54 12 40Z' fill='%23c2702a'/><ellipse cx='32' cy='47' rx='11.5' ry='11' fill='%23f5dfc0' stroke='none'/><path d='M26 44q2 2.4 4 0M34 44q2 2.4 4 0M30 50q2 2.4 4 0' fill='none' stroke='%23c2702a' stroke-width='1.5'/><circle cx='24' cy='29' r='7.6' fill='%23fff'/><circle cx='40' cy='29' r='7.6' fill='%23fff'/><path d='M29.5 35H34.5L32 40Z' fill='%23f6c445' stroke-width='1.5'/><path d='M23 62v-2.5M26 62v-2.5M38 62v-2.5M41 62v-2.5' fill='none'/></g></svg>") center / 100% 100% no-repeat;
+}
+
+.reveal .owl-q-figure > span,
+.reveal .owl-q-figure::before,
+.reveal .owl-q-figure::after {
+  position: absolute;
+  inset: 0;
+}
+
+.reveal .owl-q-figure > span {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><g transform='rotate(-11 32 38)' stroke='%2314213d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><circle cx='26' cy='27.4' r='3.5' fill='%2314213d' stroke='none'/><circle cx='42' cy='27.4' r='3.5' fill='%2314213d' stroke='none'/><circle cx='27.2' cy='26.2' r='1.1' fill='%23fff' stroke='none'/><circle cx='43.2' cy='26.2' r='1.1' fill='%23fff' stroke='none'/></g></svg>") center / 100% 100% no-repeat;
+}
+
+.reveal .owl-q-figure::after {
+  content: '';
+  z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 16.7%, 0 39.2%);
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><g transform='rotate(-11 32 38)' stroke='%2314213d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><circle cx='24' cy='29' r='8.8' fill='%23c2702a' stroke='none'/><circle cx='40' cy='29' r='8.8' fill='%23c2702a' stroke='none'/><path d='M29.5 35H34.5L32 40Z' fill='%23f6c445' stroke-width='1.5'/></g></svg>") center / 100% 100% no-repeat;
+}
+
+.reveal .owl-q-figure::before {
+  content: '';
+  z-index: 2;
+  opacity: 0;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 64'><g transform='rotate(-11 32 38)' stroke='%2314213d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M18.5 28.5Q24 33.5 29.5 28.5M34.5 28.5Q40 33.5 45.5 28.5' fill='none'/></g></svg>") center / 100% 100% no-repeat;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.print-pdf) .reveal .owl-look-around.fragment.visible .owl-q-figure {
+    animation: owl-q-look-body 3.2s both;
+  }
+
+  html:not(.print-pdf) .reveal .owl-look-around.fragment.visible .owl-q-figure > span {
+    animation: owl-q-look-eyes 3.2s both;
+  }
+
+  html:not(.print-pdf) .reveal .owl-look-around.fragment.visible .owl-q-figure::after {
+    animation: owl-q-look-blink 3.2s both;
+  }
+
+  html:not(.print-pdf) .reveal .owl-look-around.fragment.visible .owl-q-figure::before {
+    animation: owl-q-look-lash 3.2s both;
+  }
+
+  html:not(.print-pdf) .reveal .owl-question.owl-look-around.fragment.visible::after {
+    animation: owl-q-look-ask 3.2s both;
+  }
+}
+
+@keyframes owl-q-look-body {
+  0% {
+    opacity: 0;
+    translate: 0 0.1em;
+    rotate: 0deg;
+    scale: 0.6 0.6;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  5.938% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.06 1.06;
+    animation-timing-function: ease-in-out;
+  }
+  9.688% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 0.98 0.98;
+    animation-timing-function: ease-in-out;
+  }
+  13.75% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  23.75% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: -6deg;
+    scale: 1 1;
+    animation-timing-function: ease-in-out;
+  }
+  29.375% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: -5deg;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  41.875% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 6deg;
+    scale: 1 1;
+    animation-timing-function: ease-in-out;
+  }
+  46.562% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 5deg;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  53.125% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: -1deg;
+    scale: 1 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.875% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1 1;
+  }
+  74.375% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  78.125% {
+    opacity: 1;
+    translate: 0 -0.05em;
+    rotate: 0deg;
+    scale: 0.98 1.04;
+    animation-timing-function: ease-in-out;
+  }
+  82.5% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.01 0.99;
+    animation-timing-function: ease-in-out;
+  }
+  86.25% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1 1;
+  }
+}
+
+@keyframes owl-q-look-eyes {
+  0% {
+    transform: translate(-0.054em, 0.064em);
+  }
+  13.125% {
+    transform: translate(-0.054em, 0.064em);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+  16.25% {
+    transform: translate(-0.14em, 0.1em);
+  }
+  28.125% {
+    transform: translate(-0.14em, 0.1em);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+  31.562% {
+    transform: translate(0.067em, 0.067em);
+  }
+  45.625% {
+    transform: translate(0.067em, 0.067em);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+  48.75% {
+    transform: translate(-0.054em, 0.064em);
+  }
+  73.125% {
+    transform: translate(-0.054em, 0.064em);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+  75.625% {
+    transform: none;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes owl-q-look-blink {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 16.7%, 0 39.2%);
+  }
+  61.25% {
+    clip-path: polygon(0 0, 100% 0, 100% 16.7%, 0 39.2%);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+  64.062% {
+    clip-path: polygon(0 0, 100% 0, 100% 47.1%, 0 69.6%);
+  }
+  66.25% {
+    clip-path: polygon(0 0, 100% 0, 100% 47.1%, 0 69.6%);
+    animation-timing-function: cubic-bezier(0.15, 0.5, 0.35, 1);
+  }
+  70% {
+    clip-path: polygon(0 0, 100% 0, 100% 16.7%, 0 39.2%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 16.7%, 0 39.2%);
+  }
+}
+
+/* the lashes show once the lids are shut, and go as they lift */
+@keyframes owl-q-look-lash {
+  0% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  64.062% {
+    opacity: 1;
+    animation-timing-function: step-end;
+  }
+  66.406% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes owl-q-look-ask {
+  0% {
+    opacity: 0;
+    transform: translateY(0.25em) rotate(0deg) scale(0);
+  }
+  74.375% {
+    opacity: 0;
+    transform: translateY(0.25em) rotate(0deg) scale(0);
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  75.438% {
+    opacity: 1;
+  }
+  80.75% {
+    transform: translateY(-0.06em) rotate(-14deg) scale(1.25);
+    animation-timing-function: ease-in-out;
+  }
+  85% {
+    transform: translateY(0) rotate(12deg) scale(0.94);
+    animation-timing-function: ease-in-out;
+  }
+  89.25% {
+    transform: translateY(0) rotate(-7deg) scale(1.04);
+    animation-timing-function: ease-in-out;
+  }
+  93.5% {
+    transform: translateY(0) rotate(3deg) scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  97.75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal .approach-map {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: 1fr 160px 1fr;
+  align-content: start;
+  row-gap: 1.4em;
+  margin-top: 1.6em;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.reveal .slides section .approach-map .perspectives {
+  grid-column: 1 / -1;
+  margin: 0 0 0 73px;
+  text-align: left;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.reveal .approach-map .perspective {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  row-gap: 0.35em;
+}
+
+.reveal .approach-map h3 {
+  font-size: 1.25em;
+  line-height: 1.35;
+  height: 1lh; /* Align the subtitles even when the math font has a taller K. */
+  margin: 0;
+}
+
+.reveal .approach-map h3 .katex {
+  font-size: 1em;
+}
+
+/* The arrow shades from Hodge (slate) to K-theory (crimson). */
+.reveal .approach-map .bridge {
+  grid-area: 2 / 2;
+  display: flex;
+  align-items: center;
+}
+
+.reveal .approach-map .bridge svg {
+  width: 100%;
+}
+
+/* On the final reveal the shaft grows from the middle out to both ends,
+   then both open arrowheads are traced. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal .bridge.visible path {
+    stroke-dasharray: 1;
+    animation: draw-bridge 0.4s ease-out both;
+  }
+
+  .reveal .bridge.visible .bridge-head {
+    animation-duration: 0.15s;
+    animation-delay: 0.35s;
+  }
+
+  @keyframes draw-bridge {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* ── Underline cue ("How to study K-groups") ──
+   A `fragment custom` stays visible; on its key press an underline draws
+   in, and a note (a nested fragment with the same index) appears below.
+   The section-level fragment rule would otherwise nudge it down 6px. */
+
+.reveal .slides section .fragment.underline-cue {
+  position: relative;
+  white-space: nowrap;
+  transform: none;
+  background-image: linear-gradient(#e7ad52, #e7ad52);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 3px;
+  transition: background-size 0.5s ease;
+}
+
+.reveal .slides section .fragment.underline-cue.visible {
+  background-size: 100% 3px;
+}
+
+.reveal .underline-cue .cue-note {
+  position: absolute;
+  top: 100%;
+  left: 0;          /* start under "better" so a long note clears "KH." on the line below-left */
+  margin-top: 0.15em;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #b9801f;   /* darker than the #e7ad52 underline, so the text reads */
+}
+
+/* ── Refined goal ("How to study K-groups") ──
+   The intro slide's two boxes again (Hodge theory slate, left; algebraic
+   K-theory crimson, right), now with a row per goal. One grid holds both:
+   each box is a background cell spanning all rows of its column, and the
+   titles/items sit on top in the same cells, so rows line up across the
+   boxes and the Hodge → K arrows (middle column) meet both at mid-row.
+   The last, empty row is the boxes' bottom padding. */
+
+.reveal .study-k-lead {
+  margin-bottom: 0;
+}
+
+.reveal .goal-tag {
+  margin: 2.2rem 0 0.9rem;
+  font-size: 0.7em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--crimson);
+}
+
+.reveal .goal-boxes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.6em minmax(0, 1fr); /* equal boxes, as on the intro */
+  grid-template-rows: auto auto auto 0.7em;
+  line-height: 1.5;
+}
+
+.reveal .goal-box {
+  border-left: 3px solid;
+  border-radius: 0 4px 4px 0;
+}
+
+.reveal .goal-box.hodge {
+  grid-area: 1 / 1 / 5 / 2;
+  background: #f0f4f8;
+  border-color: var(--slate);
+}
+
+.reveal .goal-box.ktheory {
+  grid-area: 1 / 3 / 5 / 4;
+  background: #fdf6f0;
+  border-color: var(--crimson);
+}
+
+.reveal .goal-title,
+.reveal .goal-item {
+  position: relative; /* above the box backgrounds */
+  padding: 0.3em 1.3em;
+}
+
+.reveal .goal-title {
+  padding: 0.68em 1.18em 0.32em; /* 1.3em of the items' size, so the titles line up with them */
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.reveal .approach-map h3.hodge,
+.reveal .goal-title.hodge {
+  color: var(--slate);
+}
+
+.reveal .approach-map h3.ktheory,
+.reveal .goal-title.ktheory {
+  color: var(--crimson);
+}
+
+.reveal .theory-comparison .goal-title {
+  align-self: baseline;
+  margin: 0;
+  padding: 0 0 0.7em;
+}
+
+.reveal .goal-item {
+  color: var(--ink);
+}
+
+.reveal .goal-arrow {
+  align-self: center;
+  padding: 0 0.5em;
+}
+
+.reveal .goal-arrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Weibel's formula for curves ── */
+
+.reveal .weibel-equation {
+  text-align: center;
+}
+
+.reveal .weibel-definitions {
+  width: fit-content;
+  margin: 0.4em auto 0;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.reveal .weibel-definitions > div {
+  display: grid;
+  grid-template-columns: 3em 1.5em 1.6em auto;
+  align-items: baseline;
+}
+
+.reveal .weibel-definitions > div:not(:first-child) > span:first-child {
+  grid-column: 2;
+}
+
+.reveal .weibel-definitions > div > span:nth-last-child(3) {
+  text-align: right;
+}
+
+.reveal .weibel-definitions > div > span:nth-last-child(2) {
+  text-align: center;
+}
+
+/* ── Surface formula annotation ── */
+
+.reveal .anno-target {
+  position: relative;
+  display: inline-block;
+}
+
+.reveal .anno {
+  --anno-color: var(--slate);
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  height: 1.05em;
+  border-left: 1.5px solid var(--anno-color);
+  transform: translateX(-0.75px);
+}
+
+/* arrowhead, pointing up at the symbol */
+.reveal .surface-formula .anno::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -5.25px;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-bottom: 7px solid var(--anno-color);
+}
+
+/* ── Observation owl (ObserveOwl 2.0) ──
+   An inline owl perched on a leafy twig before a bold "Observation:".
+   As its line appears it hops onto the twig and waves its wing, looks at
+   the audience, glances right at the sentence, blinks twice with clipped
+   upper eyelids, and a gold sparkle twinkles in. Once. */
+
+.reveal .owl-line {
+  margin: 1.65em 0 0;
+}
+
+.reveal .owl-icon {
+  display: inline-block;
+  width: 2.75em;
+  height: calc(2.75em * 74 / 78);
+  margin-right: 0.3em;
+  vertical-align: -0.78em;
+  overflow: visible;
+}
+
+.reveal .owl-hop    { transform-box: view-box; transform-origin: 36px 67px; }
+.reveal .owl-wing-r { transform-box: view-box; transform-origin: 49px 36px; }
+.reveal .owl-spark  { transform-box: view-box; transform-origin: 66px 12px; }
+
+.reveal .owl-line.fragment.visible .owl-hop    { animation: owl-hop 2.8s both; }
+.reveal .owl-line.fragment.visible .owl-wing-r { animation: owl-wave 2.8s both; }
+.reveal .owl-line.fragment.visible .owl-pupils { animation: owl-look 2.8s both; }
+.reveal .owl-line.fragment.visible .owl-lids   { animation: owl-blink 2.8s both; }
+.reveal .owl-line.fragment.visible .owl-spark  { animation: owl-spark 2.8s both; }
+
+.reveal .owl-label {
+  font-weight: 700;
+  margin-right: 0.25em;
+}
+
+@keyframes owl-hop {
+  0%   { opacity: 0; transform: translateY(11px) scale(0.86, 0.72); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  12%  { opacity: 1; transform: translateY(-8px) scale(0.94, 1.07); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  21%  { transform: translateY(0) scale(1.11, 0.87); animation-timing-function: ease-out; }
+  29%  { transform: scale(0.97, 1.03); animation-timing-function: ease-in-out; }
+  36%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes owl-wave {
+  0%, 16%  { transform: rotate(18deg); }
+  25%      { transform: rotate(-16deg); }
+  34%      { transform: rotate(8deg); }
+  43%      { transform: rotate(-12deg); }
+  53%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes owl-look {
+  0%, 34%  { transform: translateX(-1.4px); }
+  46%, 100% { transform: translateX(1.3px); }
+}
+
+@keyframes owl-blink {
+  0%, 55%, 62%, 65%, 72%, 100% { transform: translateY(0); }
+  58.5%, 68.5% { transform: translateY(11.6px); }
+}
+
+@keyframes owl-spark {
+  0%, 74% { opacity: 0; transform: scale(0) rotate(0deg); }
+  87%     { opacity: 1; transform: scale(1.32) rotate(60deg); }
+  100%    { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+
+/* ── Instructor owl (math51 NoteOwl) ──
+   The owl hangs in the left margin of its line. When the line appears it
+   waddles in from the left on alternating feet (rocking side to side, wings
+   tucked), opens its right wing towards the sentence, glances at the
+   audience and back, and blinks twice. Once; its last frame is the owl as
+   drawn (print). */
+
+.reveal .note-owl-line {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  align-items: center;
+  gap: 0.8em 0.65em;
+  margin-top: 2em;
+}
+
+.reveal .slides section .note-owl-line p,
+.reveal .slides section .hodge-identity p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.reveal .hodge-identity .katex-display {
+  margin: 0.55em 0 0.15em;
+  font-size: 1.2em;
+}
+
+.reveal .note-owl {
+  width: 100%;
+  overflow: visible;
+}
+
+.reveal .note-owl-walk,
+.reveal .note-owl-body,
+.reveal .note-owl-wing,
+.reveal .note-owl-foot-l,
+.reveal .note-owl-foot-r {
+  transform-box: view-box;
+}
+
+.reveal .note-owl-body { transform-origin: 32px 60px; }  /* between its feet */
+.reveal .note-owl-wing { transform-origin: 47px 43px; }  /* its right shoulder */
+
+.reveal .note-owl-eyes,
+.reveal .note-owl-pupils {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-walk   { animation: note-owl-wade 1.45s 0.15s ease-in-out both; }
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-body   { animation: note-owl-rock 1.45s 0.15s ease-in-out both; }
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-foot-l { animation: note-owl-step-l 1.45s 0.15s ease-in-out both; }
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-foot-r { animation: note-owl-step-r 1.45s 0.15s ease-in-out both; }
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-wing   { animation: note-owl-gesture 2.45s 0.15s ease-in-out both; }
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-pupils { animation: note-owl-glance 2.95s 0.15s both; }
+html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-eyes   { animation: note-owl-blink 2.95s 0.15s both; }
+
+/* four little waddle steps in from the left */
+@keyframes note-owl-wade {
+  0%   { opacity: 0; transform: translateX(-68px); }
+  4%   { opacity: 1; }
+  26%  { transform: translateX(-46px); }
+  50%  { transform: translateX(-26px); }
+  74%  { transform: translateX(-9px); }
+  91%  { transform: translateX(1px); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* side-to-side rock over each planted foot (no jump) */
+@keyframes note-owl-rock {
+  0%   { transform: rotate(-4deg); }
+  16%  { transform: translateY(-1.2px) rotate(6.5deg); }
+  38%  { transform: translateY(-1.2px) rotate(-6deg); }
+  60%  { transform: translateY(-1px) rotate(5.2deg); }
+  80%  { transform: translateY(-0.6px) rotate(-3.2deg); }
+  92%  { transform: rotate(1.2deg) scale(1.02, 0.985); }
+  100% { transform: none; }
+}
+
+@keyframes note-owl-step-l {
+  0%, 6%, 28%, 48%, 70%, 100% { transform: none; }
+  16% { transform: translate(1.8px, -2.5px); }
+  60% { transform: translate(1.5px, -2.2px); }
+}
+
+@keyframes note-owl-step-r {
+  0%, 26%, 50%, 68%, 90%, 100% { transform: none; }
+  38% { transform: translate(1.8px, -2.5px); }
+  80% { transform: translate(1.2px, -1.8px); }
+}
+
+/* right wing tucked while waddling, then opens towards the sentence */
+@keyframes note-owl-gesture {
+  0%, 22%, 47%, 56% { transform: translate(-5px, 0) rotate(56deg) scale(0.76); }
+  10%, 36%          { transform: translate(-5px, 0) rotate(49deg) scale(0.78); }
+  72%  { transform: rotate(-8deg); }
+  82%  { transform: rotate(3deg); }
+  91%  { transform: rotate(-4deg); }
+  100% { transform: none; }
+}
+
+@keyframes note-owl-glance {
+  0%, 48%   { transform: translateX(0.5px); }
+  56%, 68%  { transform: translateX(-2.3px); }
+  76%, 100% { transform: none; }
+}
+
+@keyframes note-owl-blink {
+  0%, 76%        { transform: none; }
+  80%            { transform: scaleY(0.08); }
+  84%, 88%       { transform: none; }
+  92%            { transform: scaleY(0.08); }
+  96%, 100%      { transform: none; }
 }

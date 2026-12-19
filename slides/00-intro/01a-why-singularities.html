@@ -1,0 +1,98 @@
+<section class="why-singularities">
+  <h2>Why we study singularities?</h2>
+
+  <ul>
+    <li>They are beautiful and ubiquitous.</li>
+    <li class="fragment" data-fragment-index="0">They show up even in the study of smooth varieties.</li>
+  </ul>
+
+  <div class="singularity-examples">
+    <div class="fragment" data-fragment-index="1">
+      <svg viewBox="0 0 440 340" role="img" aria-label="The red curve E on a smooth surface contracts to the singularity of a double cone.">
+        <defs>
+          <linearGradient id="cone-outside">
+            <stop stop-color="#719ac2"/>
+            <stop offset=".12" stop-color="#abcce5"/>
+            <stop offset=".31" stop-color="#e3f2fa"/>
+            <stop offset=".56" stop-color="#bdd9ee"/>
+            <stop offset=".84" stop-color="#7fadd3"/>
+            <stop offset="1" stop-color="#517ca7"/>
+          </linearGradient>
+          <linearGradient id="cone-inside">
+            <stop stop-color="#345578"/>
+            <stop offset=".38" stop-color="#587fa6"/>
+            <stop offset=".91" stop-color="#a7c8e3"/>
+            <stop offset="1" stop-color="#719ac2"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(212 170)" stroke="#284c71" stroke-linejoin="round">
+          <path class="interior" fill="url(#cone-inside)" stroke-width="1.8"/>
+          <path class="exterior" fill="url(#cone-outside)" stroke-width="1.65"/>
+          <path class="rulings" fill="none" stroke-opacity=".52" stroke-width="1.1"/>
+          <path class="latitudes" fill="none" stroke-opacity=".4" stroke-width="1.1"/>
+          <path class="hidden-edge" fill="none" stroke-dasharray="5 5" stroke-opacity=".5"/>
+          <g stroke="var(--crimson)" fill="none">
+            <path class="back-arc" stroke-width="2.6" stroke-dasharray="6 5"/>
+            <path class="front-arc" stroke-width="4"/>
+            <circle class="vertex" fill="var(--crimson)" stroke="var(--paper)" stroke-width="1.5"/>
+            <g class="curve-label">
+              <path d="M0 0 L32 -16" stroke-width="1.4"/>
+              <text x="38" y="-12" font-style="italic" fill="var(--crimson)" stroke="none">E</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="fragment" data-fragment-index="2" data-motion="contraction">contracting $E$ results in a singularity</div>
+    </div>
+
+    <div class="fragment" data-fragment-index="3">
+      <svg viewBox="0 0 440 340" role="img" aria-label="As t decreases to zero, the two marked points on a smooth cubic meet at the origin, forming a node.">
+        <defs>
+          <linearGradient id="cubic-ends" x1="0" y1="-156" x2="0" y2="156" gradientUnits="userSpaceOnUse">
+            <stop stop-color="var(--slate)" stop-opacity="0"/>
+            <stop offset=".07" stop-color="var(--slate)"/>
+            <stop offset=".93" stop-color="var(--slate)"/>
+            <stop offset="1" stop-color="var(--slate)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#928e85" stroke-width="1.2">
+          <path d="M12 170 H427 m-9 -4 l9 4 -9 4 M245 318 V21 m-4 9 l4 -9 4 9"/>
+        </g>
+        <g fill="#655f57" font-style="italic" font-size="21">
+          <text x="414" y="196">x</text>
+          <text x="222" y="29">y</text>
+        </g>
+        <g transform="translate(245 170)">
+          <path class="cubic" stroke="url(#cubic-ends)" stroke-width="3.8" fill="none" stroke-linejoin="round"/>
+          <g fill="var(--crimson)" stroke="var(--paper)" stroke-width="1.5">
+            <circle class="left-root" r="6.5"/>
+            <circle class="right-root" r="6.5"/>
+          </g>
+          <g fill="var(--crimson)" font-style="italic" text-anchor="middle" font-size="21">
+            <text class="left-label" y="25">−t</text>
+            <text class="right-label" y="25">t</text>
+          </g>
+          <g class="node-label">
+            <path d="M9 -3 L31 -16" fill="none" stroke="var(--crimson)" stroke-width="1.4"/>
+            <text x="36" y="-11" fill="var(--crimson)" font-size="20">singularity</text>
+          </g>
+        </g>
+      </svg>
+      <div class="motion-equation">$y^2=(x+1)(x^2-t^2)$</div>
+      <div class="fragment" data-fragment-index="4" data-motion="degeneration">Limit of smooth algebraic varieties<br>might be singular</div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p>First advance: the second bullet appears.</p>
+    <p>Second advance. The real points of the resolution of the cone x² + y² = z² form a cylinder.</p>
+    <p>Third advance. Follow the red curve. The map (u, v, z) ↦ (zu, zv, z), with u² + v² = 1, collapses the circle at z = 0 and is one-to-one elsewhere.</p>
+    <p>Fourth advance. For 0 &lt; t &lt; 1 the cubic has three distinct roots.</p>
+    <p>Fifth advance. When the two red points meet at t = 0, the limiting curve has two tangent lines y = ±x at the origin. This is the curve on the title slide.</p>
+    <p>References</p>
+    <ul>
+      <li><a href="https://mathjiajia.github.io/pdf/MMP_Tsinghua.pdf#page=15">Lectures on Birational Geometry, §4.3, Singular quadric surface</a></li>
+      <li><a href="https://sites.math.washington.edu/~jarod/moduli-versions/moduli-1-31-23.pdf#page=220">Jarod Alper, Example 5.5.9, Nodal elliptic curves</a></li>
+    </ul>
+  </aside>
+</section>

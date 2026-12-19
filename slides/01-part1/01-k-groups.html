@@ -1,79 +1,108 @@
 <section>
-  <section>
-    <h2>Algebraic $K$-groups</h2>
-    <p style="text-align: center; margin-bottom: 0.2rem;">
-      $$\text{ring } R \;\longmapsto\; \text{abelian groups } K_n(R),\quad n \in \mathbb{Z}$$
-    </p>
-    <div class="two-col">
-      <div class="two-col-main">
-        <dl class="k-group-dl">
-          <div class="k-group-entry fragment" data-fragment-index="0" style="padding-top: 1.75em;">
-            <dt>$K_0$</dt>
-            <dd>
-              <span class="k-attr">(Grothendieck)</span>
-              vector bundles on $\operatorname{Spec} R$
-            </dd>
-          </div>
-          <div class="k-group-entry fragment" data-fragment-index="1">
-            <dt>$K_1$</dt>
-            <dd>
-              <span class="k-attr">(Whitehead)</span>
-              automorphisms of vector bundles
-            </dd>
-          </div>
-          <div class="k-group-entry fragment" data-fragment-index="2">
-            <dt>$K_2$</dt>
-            <dd>
-              <span class="k-attr">(Milnor)</span>
-              relations among automorphisms
-            </dd>
-          </div>
-          <div class="k-group-entry fragment" data-fragment-index="3">
-            <dt>$K_3, K_4, \ldots$</dt>
-            <dd>
-              <span class="k-attr">(Quillen)</span>
-              "higher" structures
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <div class="two-col-side fragment" data-fragment-index="0">
-        <div style="position: relative; display: inline-block;">
-          <img src="/vector-bundle.jpeg"
-               alt="A vector bundle projecting onto its base space"
-               class="surface-image" />
-          <div style="position: absolute; bottom: 8px; right: 8px; font-size: 0.4em; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.2); padding: 2px 4px; border-radius: 3px; line-height: 1;">
-            Image credit: Gemini-3-pro-image-preview
-          </div>
+  <h2>Algebraic $K$-groups</h2>
+  <p style="text-align: center; margin-bottom: 0.2rem;">
+    $$\text{algebraic variety } X \;\longmapsto\; \text{abelian groups } K_n(X),\quad n \in \mathbb{Z}$$
+  </p>
+  <div class="two-col k-group-cols">
+    <div class="two-col-main">
+      <!-- three columns: the group, who introduced it, what it measures;
+           the rows spread over the height of the picture and its caption -->
+      <dl class="k-group-dl">
+        <div class="k-group-entry fragment" data-fragment-index="0">
+          <dt>$K_0$</dt>
+          <dd class="k-attr">(Grothendieck)</dd>
+          <dd>vector bundles on $X$</dd>
         </div>
-        <p class="image-caption">A vector bundle over $\operatorname{Spec} R$</p>
+        <div class="k-group-entry fragment" data-fragment-index="1">
+          <dt>$K_1$</dt>
+          <dd class="k-attr">(Whitehead)</dd>
+          <dd>automorphisms of vector bundles</dd>
+        </div>
+        <div class="k-group-entry fragment" data-fragment-index="2">
+          <dt>$K_2$</dt>
+          <dd class="k-attr">(Milnor)</dd>
+          <dd>relations among automorphisms</dd>
+        </div>
+        <div class="k-group-entry k-group-higher fragment" data-fragment-index="3">
+          <dt><span class="k-stack">$K_3$ $K_4$ $\vdots$</span></dt>
+          <dd class="k-attr">(Quillen)</dd>
+          <dd>"higher" structures</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="two-col-side fragment" data-fragment-index="0">
+      <div style="position: relative; display: inline-block;">
+        <img src="/vector-bundle.jpeg"
+             alt="A vector bundle projecting onto its base space"
+             class="surface-image" />
+        <div style="position: absolute; bottom: 8px; right: 8px; font-size: 0.4em; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.2); padding: 2px 4px; border-radius: 3px; line-height: 1;">
+          Image credit: Gemini-3-pro-image-preview
+        </div>
       </div>
+      <p class="image-caption">A vector bundle over $X$</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section style="height: 100%; overflow-y: auto;">
-    <div class="block definition">
-      <div class="block-title">$K_0$ (Grothendieck group)</div>
-      For finitely generated projective $R$-modules $P, Q$:
-      $$K_0(R) \;=\; \text{formal linear combinations of } [P] \;\Big/\; \langle [P] + [Q] = [P \oplus Q] \rangle$$
-    </div>
-    <div class="block definition fragment">
-      <div class="block-title">$K_1$ (Whitehead group)</div>
-      Let $GL(R) = \varinjlim\, GL_n(R)$ and $E(R) \trianglelefteq GL(R)$ the
-      subgroup of elementary matrices. By the Whitehead lemma,
-      $$K_1(R) \;=\; GL(R)\,/\,E(R) \;=\; GL(R)^{\mathrm{ab}}.$$
-    </div>
-    <div class="block definition fragment">
-      <div class="block-title">$K_2$ (Milnor)</div>
-      $E(R)$ is perfect, so it has a universal central extension by the
-      Steinberg group $\operatorname{St}(R)$:
-      $$K_2(R) \;=\; \ker\!\bigl(\operatorname{St}(R) \twoheadrightarrow E(R)\bigr) \;=\; H_2\!\bigl(E(R),\;\mathbb{Z}\bigr).$$
-    </div>
-    <div class="block definition fragment">
-      <div class="block-title">$K_n$, $n \geq 1$ (Quillen's $+$ construction)</div>
-      Apply the plus construction to $BGL(R)$ with respect to $E(R)$:
-      $$K_n(R) \;=\; \pi_n\!\bigl(BGL(R)^+\bigr).$$
-      This recovers $K_1 = \pi_1$ and $K_2 = \pi_2$ and extends uniformly.
-    </div>
-  </section>
+<section class="mv-slide">
+  <h2>$K$-theory as a homotopy theory</h2>
+  <p>We have a Mayer&ndash;Vietoris long exact sequence in higher $K$-theory.</p>
+
+  <p class="fragment" data-fragment-index="0">Let $X=U\cup V$ be an open cover with $W=U\cap V$. Then</p>
+
+  <!-- The sequence snakes down one degree per row; ∂ runs from the end of
+       each row back to the start of the next. Objects are centred at
+       (--x, --y) in the 900 × 368 figure, rows at y = 34, 184, 334. -->
+  <div class="mv-snake fragment" data-fragment-index="1">
+    <svg viewBox="0 0 900 368" aria-hidden="true">
+      <defs>
+        <marker id="mv-head" viewBox="-9 -6 10 12" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="12" orient="auto">
+          <path d="M-8 -4.5 Q-3 -1.2 0 0 Q-3 1.2 -8 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </marker>
+        <!-- The connecting maps leave and enter horizontally, with a smooth
+             reverse curve through the space between consecutive rows. -->
+        <path id="mv-boundary" d="M815 34 C911 34 911 82 790 90
+          S264 120 143 128 S22 184 118 184" />
+      </defs>
+      <g class="mv-arrows" marker-end="url(#mv-head)">
+        <path d="M69 34 H122" />
+        <path d="M228 34 H355" /> <path d="M575 34 H705" />
+        <use href="#mv-boundary" />
+        <path d="M228 184 H355" /> <path d="M575 184 H705" />
+        <use class="fragment" data-fragment-index="2" href="#mv-boundary" y="150" />
+      </g>
+    </svg>
+
+    <span class="mv-at" style="--x: 42px; --y: 34px">$\cdots$</span>
+    <span class="mv-at" style="--x: 175px; --y: 34px">$K_1(X)$</span>
+    <span class="mv-at" style="--x: 465px; --y: 34px">$K_1(U) \oplus K_1(V)$</span>
+    <span class="mv-at mv-label" style="--x: 640px; --y: 16px">$d$</span>
+    <span class="mv-at" style="--x: 760px; --y: 34px">$K_1(W)$</span>
+    <span class="mv-at mv-label" style="--x: 465px; --y: 92px">$\partial$</span>
+
+    <span class="mv-at" style="--x: 175px; --y: 184px">$K_0(X)$</span>
+    <span class="mv-at" style="--x: 465px; --y: 184px">$K_0(U) \oplus K_0(V)$</span>
+    <span class="mv-at mv-label" style="--x: 640px; --y: 166px">$d$</span>
+    <span class="mv-at" style="--x: 760px; --y: 184px">$K_0(W)$</span>
+
+    <span class="mv-at mv-question fragment current-visible" data-fragment-index="2" style="--x: 141px; --y: 334px">$?$</span>
+    <span class="mv-at mv-label mv-negative fragment" data-fragment-index="3" style="--x: 465px; --y: 242px">$\partial$</span>
+    <span class="mv-at mv-negative fragment" data-fragment-index="3" style="--x: 175px; --y: 334px">$K_{-1}(X)$</span>
+    <span class="mv-at mv-extension mv-negative fragment" data-fragment-index="3" style="--x: 575px; --y: 334px">
+      <span>We want to extend this to the right by negative $K$-theory</span>
+    </span>
+  </div>
+
+  <aside class="notes">
+    <strong>Notes</strong>
+    <ul>
+      <li>The map d takes the difference of the two restrictions to W. The boundary lowers the degree by one.</li>
+      <li>Bass gives a construction independent of this cover. The two affine lines on the next slide are the standard charts of the projective line, with coordinates t and 1/t.</li>
+    </ul>
+    <strong>Sources</strong>
+    <ul>
+      <li>Charles Weibel, <a href="https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.V.pdf#page=72">The K-book, V.7.10 and V.10.3</a> (Mayer–Vietoris for nonconnective K-theory).</li>
+      <li><a href="https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.V.pdf#page=62">The K-book, V.8.3 and Remark 8.3.2</a> (Bass’s cokernel construction).</li>
+    </ul>
+  </aside>
 </section>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 188" role="img" aria-label="Sketch of a Hodge diamond: the Hodge numbers of a K3 surface, 1; 0 0; 1 20 1; 0 0; 1">
+  <defs>
+    <!-- pencil wobble (same as vector-bundle-sketch.svg) -->
+    <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="xhatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(32)">
+      <path d="M0,0 V5" stroke="#4d4940" stroke-width="0.55" stroke-opacity="0.55"/>
+      <path d="M0,2.5 H5" stroke="#4d4940" stroke-width="0.45" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <g filter="url(#pencil)">
+<g stroke="none">
+<path d="M145.0,21.0 L98.0,57.5 L145.0,94.0 L192.0,57.5 Z" fill="#6b665c" fill-opacity="0.035"/>
+<path d="M98.0,57.5 L51.0,94.0 L98.0,130.5 L145.0,94.0 Z" fill="#6b665c" fill-opacity="0.035"/>
+<path d="M192.0,57.5 L145.0,94.0 L192.0,130.5 L239.0,94.0 Z" fill="#6b665c" fill-opacity="0.035"/>
+<path d="M145.0,94.0 L98.0,130.5 L145.0,167.0 L192.0,130.5 Z" fill="#6b665c" fill-opacity="0.035"/>
+<path d="M98.0,69.9 L67.0,94.0 L98.0,118.1 L129.0,94.0 Z" fill="url(#xhatch)" opacity="0.5"/>
+<path d="M192.0,69.9 L161.0,94.0 L192.0,118.1 L223.0,94.0 Z" fill="url(#xhatch)" opacity="0.5"/>
+</g>
+<g fill="none" stroke="#3a3731" stroke-linecap="round">
+<path d="M134.3,29.3 Q121.5,39.4 108.7,49.2" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M133.9,29.3 Q121.7,39.8 108.1,48.9" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M155.7,29.3 Q169.1,39.8 181.3,49.2" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M155.9,29.4 Q168.5,39.0 181.4,48.6" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M181.3,65.8 Q170.4,74.6 159.6,82.7" stroke-width="0.8" stroke-opacity="0.4"/>
+<path d="M181.4,66.0 Q170.4,74.9 159.6,82.3" stroke-width="0.44" stroke-opacity="0.24"/>
+<path d="M202.7,65.8 Q215.3,75.4 228.3,85.7" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M202.4,65.2 Q215.7,75.3 228.8,85.6" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M228.3,102.3 Q216.0,112.2 202.7,122.2" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M229.0,102.1 Q215.3,112.4 203.1,121.9" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M87.3,65.8 Q74.0,75.4 61.7,85.7" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M86.8,65.2 Q74.5,74.9 61.7,85.6" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M108.7,65.8 Q119.1,74.1 130.4,82.7" stroke-width="0.8" stroke-opacity="0.4"/>
+<path d="M108.3,65.5 Q119.8,74.6 130.1,83.2" stroke-width="0.44" stroke-opacity="0.24"/>
+<path d="M130.4,105.3 Q119.0,114.4 108.7,122.2" stroke-width="0.8" stroke-opacity="0.4"/>
+<path d="M130.0,105.0 Q119.5,114.1 108.4,121.6" stroke-width="0.44" stroke-opacity="0.24"/>
+<path d="M159.6,105.3 Q170.3,113.7 181.3,122.2" stroke-width="0.8" stroke-opacity="0.4"/>
+<path d="M160.3,105.3 Q170.4,114.3 180.9,121.7" stroke-width="0.44" stroke-opacity="0.24"/>
+<path d="M181.3,138.8 Q168.8,149.3 155.7,158.7" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M180.9,139.4 Q169.4,149.4 155.6,158.2" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M61.7,102.3 Q74.2,112.6 87.3,122.2" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M61.8,102.0 Q73.7,113.0 86.7,121.8" stroke-width="0.69" stroke-opacity="0.42"/>
+<path d="M108.7,138.8 Q122.0,148.4 134.3,158.7" stroke-width="1.25" stroke-opacity="0.7"/>
+<path d="M108.0,138.5 Q121.9,147.7 133.9,158.5" stroke-width="0.69" stroke-opacity="0.42"/>
+</g>
+<g fill="none" stroke="#151515" stroke-linecap="round" stroke-linejoin="round">
+<path transform="translate(145.1 20.7) skewX(-7) scale(1.12) rotate(-0.8)" d="M-2.6,-4.8 L0.8,-8 L0.8,8" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(98.3 57.9) skewX(-7) scale(1.12) rotate(0.9)" d="M0.6,-8 C5.2,-8 6,-3 6,0.2 C6,5.2 3.6,8 -0.2,8 C-4.4,8 -6,3.8 -6,-0.2 C-6,-4.6 -3.6,-8.2 1.6,-7.4" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(192.2 57.6) skewX(-7) scale(1.12) rotate(-2.2)" d="M0.6,-8 C5.2,-8 6,-3 6,0.2 C6,5.2 3.6,8 -0.2,8 C-4.4,8 -6,3.8 -6,-0.2 C-6,-4.6 -3.6,-8.2 1.6,-7.4" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(50.6 93.6) skewX(-7) scale(1.12) rotate(2.5)" d="M-2.6,-4.8 L0.8,-8 L0.8,8" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(137.3 94.4) skewX(-7) scale(1.12) rotate(-2.9)" d="M-5.4,-4 C-5,-8.4 5.2,-9.4 5.2,-3.2 C5.2,1 -0.8,4 -6,8 L6.2,7.6" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(152.9 94.0) skewX(-7) scale(1.12) rotate(1.4)" d="M0.6,-8 C5.2,-8 6,-3 6,0.2 C6,5.2 3.6,8 -0.2,8 C-4.4,8 -6,3.8 -6,-0.2 C-6,-4.6 -3.6,-8.2 1.6,-7.4" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(238.9 94.4) skewX(-7) scale(1.12) rotate(-2.5)" d="M-2.6,-4.8 L0.8,-8 L0.8,8" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(98.0 130.7) skewX(-7) scale(1.12) rotate(2.4)" d="M0.6,-8 C5.2,-8 6,-3 6,0.2 C6,5.2 3.6,8 -0.2,8 C-4.4,8 -6,3.8 -6,-0.2 C-6,-4.6 -3.6,-8.2 1.6,-7.4" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(192.2 130.7) skewX(-7) scale(1.12) rotate(1.8)" d="M0.6,-8 C5.2,-8 6,-3 6,0.2 C6,5.2 3.6,8 -0.2,8 C-4.4,8 -6,3.8 -6,-0.2 C-6,-4.6 -3.6,-8.2 1.6,-7.4" stroke-width="1.52" stroke-opacity="0.95"/>
+<path transform="translate(145.3 166.9) skewX(-7) scale(1.12) rotate(1.1)" d="M-2.6,-4.8 L0.8,-8 L0.8,8" stroke-width="1.52" stroke-opacity="0.95"/>
+</g>
+<g fill="none" stroke="#2a2a2a" stroke-linecap="round" stroke-linejoin="round">
+<path d="M121.9,17.4 L50.1,73.2" stroke-width="1.3" stroke-dasharray="0.1 3.6" stroke-opacity="0.85"/>
+<path d="M53.4,65.6 L50.1,73.2 L58.5,72.2" stroke-width="1.1"/>
+<path transform="translate(78.0 37.3) skewX(-7) scale(0.95) rotate(2.2)" d="M0,-4 L0,11" stroke-width="1.58" stroke-opacity="0.95"/>
+<path transform="translate(78.0 37.3) skewX(-7) scale(0.95) rotate(2.2)" d="M0,-1.5 C2,-4.6 7.4,-4 7.4,0.4 C7.4,5 2.2,6 0,2.8" stroke-width="1.58" stroke-opacity="0.95"/>
+<path d="M168.1,17.4 L239.9,73.2" stroke-width="1.3" stroke-dasharray="0.1 3.6" stroke-opacity="0.85"/>
+<path d="M231.9,72.2 L239.9,73.2 L237.1,65.6" stroke-width="1.1"/>
+<path transform="translate(211.9 37.1) skewX(-7) scale(0.95) rotate(0.7)" d="M6.4,-4 L6.4,11 L8.4,9.6" stroke-width="1.58" stroke-opacity="0.95"/>
+<path transform="translate(211.9 37.1) skewX(-7) scale(0.95) rotate(0.7)" d="M6.4,-1.5 C4.4,-4.6 -1,-4 -1,0.4 C-1,5 4.2,6 6.4,2.8" stroke-width="1.58" stroke-opacity="0.95"/>
+</g>
+  </g>
+</svg>

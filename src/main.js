@@ -1,5 +1,7 @@
 import Reveal from 'reveal.js'
 import RevealMath from 'reveal.js/plugin/math'
+import { installSingularityAnimations } from './singularity-animations.js'
+import { installIffArrows } from './iff-arrow.js'
 import 'reveal.js/reveal.css'
 import 'reveal.js/theme/white.css'
 import './custom.css'
@@ -11,8 +13,22 @@ const modules = import.meta.glob('../slides/**/*.html', {
 
 const container = document.querySelector('.slides')
 for (const path of Object.keys(modules).sort()) {
-  container.insertAdjacentHTML('beforeend', modules[path].default)
+  let html = modules[path].default
+  // A file containing only `<!-- repeat: <path under slides/> -->` shows that
+  // slide again at this position, so a recap never drifts from the original.
+  const repeat = html.trim().match(/^<!--\s*repeat:\s*(\S+)\s*-->$/)
+  if (repeat) {
+    const source = modules[`../slides/${repeat[1]}`]
+    if (!source) {
+      console.warn(`${path}: repeat target slides/${repeat[1]} not found`)
+      continue
+    }
+    html = source.default
+  }
+  container.insertAdjacentHTML('beforeend', html)
 }
+
+installIffArrows(container)
 
 // Turn .sage-cell containers (injected above) into live SageMathCell
 // widgets. embedded_sagecell.js is loaded synchronously in index.html,
@@ -25,47 +41,14 @@ if (window.sagecell) {
   })
 }
 
-// Echo the title page's node & cusp curves, fainter, behind each outline
-// slide. Injected here rather than repeated in the four toc html files;
-// gradient ids get a per-slide suffix because all sections share one
-// document and url(#…) references resolve document-wide.
-const tocDecor = n => `
-  <div class="title-decor" aria-hidden="true">
-    <svg viewBox="0 0 960 700">
-      <defs>
-        <linearGradient id="toc-node-stroke-${n}" gradientUnits="userSpaceOnUse" x1="0" y1="-343" x2="0" y2="343">
-          <stop offset="0%" stop-color="#a51c30" stop-opacity="0" />
-          <stop offset="32%" stop-color="#a51c30" stop-opacity="1" />
-          <stop offset="68%" stop-color="#a51c30" stop-opacity="1" />
-          <stop offset="100%" stop-color="#a51c30" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-
-      <!-- Drawing shifted +350px: the svg box hangs above the slide midline
-           (see .title-decor) so the picture must be drawn one half-height
-           lower to land on the slide. -->
-      <g transform="translate(0 350)">
-
-        <!-- The title page's node reflected about the vertical center
-             line, landing bottom-right, clear of the outline text. The
-             gradient references the path's local user space, so it
-             mirrors along with the curve. -->
-        <g transform="translate(960 0) scale(-1 1)">
-          <g transform="translate(170 560) rotate(170)" opacity="0.07">
-            <path
-              fill="none"
-              stroke="url(#toc-node-stroke-${n})"
-              stroke-width="2.5"
-              d="M 309.4 -342.9 C 265.6 -278.1, 225.0 -223.6, 187.5 -178.1 C 150.0 -132.6, 115.6 -96.0, 84.4 -66.8 C 53.1 -37.6, 25.0 -15.8, 0.0 0.0 C -25.0 15.8, -46.9 25.7, -65.6 31.2 C -84.4 36.6, -100.0 37.6, -112.5 35.6 C -125.0 33.6, -134.4 28.7, -140.6 22.3 C -146.9 15.8, -150.0 7.9, -150.0 0.0 C -150.0 -7.9, -146.9 -15.8, -140.6 -22.3 C -134.4 -28.7, -125.0 -33.6, -112.5 -35.6 C -100.0 -37.6, -84.4 -36.6, -65.6 -31.2 C -46.9 -25.7, -25.0 -15.8, 0.0 0.0 C 25.0 15.8, 53.1 37.6, 84.4 66.8 C 115.6 96.0, 150.0 132.6, 187.5 178.1 C 225.0 223.6, 265.6 278.1, 309.4 342.9" />
-          </g>
-          <circle cx="170" cy="560" r="3.5" fill="#a51c30" opacity="0.25" />
-        </g>
-
-      </g>
-    </svg>
-  </div>`
-document.querySelectorAll('section.toc-slide').forEach((slide, i) => {
-  slide.insertAdjacentHTML('afterbegin', tocDecor(i))
+// The owl's roadmap opens the talk and returns before parts II, III and IV.
+// The opening builds up one part per key press; each return shows every
+// part at once while the owl moves on to the next (custom.css, data-leg).
+document.querySelectorAll('.roadmap-trail').forEach((slide, leg) => {
+  slide.dataset.leg = leg
+  if (leg > 0) {
+    slide.querySelectorAll('.fragment').forEach(el => el.classList.remove('fragment'))
+  }
 })
 
 Reveal.initialize({
@@ -82,6 +65,8 @@ Reveal.initialize({
   center: true,
   plugins: [RevealMath.KaTeX],
 })
+
+installSingularityAnimations(Reveal)
 
 // Global event listener for the Du Bois invariant table
 let steenbrinkActive = false;

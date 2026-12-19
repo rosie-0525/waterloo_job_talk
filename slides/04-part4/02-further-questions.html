@@ -1,70 +1,140 @@
 <section>
-  <section>
-    <h2>Further questions</h2>
-    <div class="block question">
-      <div class="block-title">Question 1</div>
-      <p>
-        How does higher rational singularities show up in the $K$-theory of singular varieties?
-      </p>
-    </div>
-    <div style="display: grid; grid-template-columns: auto auto auto; gap: 0.5em 1.5em; align-items: center; justify-content: center; font-size: 1.3em; margin-top: 1em;">
-      <div class="fragment" data-fragment-index="1" style="text-align: center;">$k$-rational</div>
-      <div class="fragment" data-fragment-index="4" style="text-align: center;">
-        <span style="position: relative; display: inline-block;">
-          $\implies$
-          <span style="position: absolute; bottom: 1.8em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2;">
-            Conjecture
-          </span>
+  <div class="theory-comparison" style="display: grid; grid-template-columns: auto auto auto; gap: 0.5em 1.5em; align-items: center; justify-content: center; font-size: 1.3em; margin-top: 1em;">
+    <h3 class="goal-title hodge" style="text-align: center;">Hodge theory</h3>
+    <h3 class="goal-title ktheory" style="grid-column: 3;">Algebraic $K$-theory</h3>
+
+    <div class="fragment" data-fragment-index="1" style="text-align: center;">pre-$k$-rational</div>
+    <div class="fragment" data-fragment-index="4" style="text-align: center;">
+      <span style="position: relative; display: inline-block;">
+        $\implies$
+        <span style="position: absolute; bottom: 1.8em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2;">
+          Conjecture
         </span>
-      </div>
-      <div class="fragment" data-fragment-index="4" style="text-align: left;">vanishing of $K_{\mathbb{Q}}$</div>
-      
-      
-
-      <div class="fragment" data-fragment-index="1" style="text-align: center;">$\Updownarrow$</div>
-      <div></div>
-      <div></div>
-
-      <div class="fragment" data-fragment-index="1" style="text-align: center;">$k$-Du Bois</div>
-      <div class="fragment" data-fragment-index="2" style="text-align: center;">
-        <span style="position: relative; display: inline-block;">
-          $\implies$
-          <span style="position: absolute; bottom: 1.8em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2;">
-            Theorem
-          </span>
-        </span>
-      </div>
-      <div class="fragment" data-fragment-index="2" style="text-align: left;">$K$-regularity</div>
-
-      <div class="fragment" data-fragment-index="1" style="text-align: center;">$+$</div>
-      <div></div>
-      <div></div>
-
-      <div class="fragment" data-fragment-index="1" style="text-align: center;">$F^k H^n(X, \mathbb{C}) \cong F^k IH^n(X, \mathbb{C})$</div>
-      <div class="fragment" data-fragment-index="3" style="text-align: center;">
-        <span style="position: relative; display: inline-block;">
-          $\implies$
-          <span style="position: absolute; bottom: 1.9em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2;">
-            Conjecture<br>(Burke-Popa-S)
-          </span>
-        </span>
-      </div>
-      <div class="fragment" data-fragment-index="3" style="text-align: left;">vanishing of $KH_{\mathbb{Q}}$</div>
+      </span>
     </div>
-  </section>
-  
-  <section>
-    <div class="block question">
-      <div class="block-title">Question 2</div>
-      <p>
-        Higher Du Bois $\iff$ $K$-regularity in char 0
-      </p>
-      <p>
-        Higher $F$-injectivity $\stackrel{?}{\iff}$ $K$-regularity in char $p$
-      </p>
-      <p>
-        <strong>Motivation:</strong> Vorst's conjecture, Bass' question both open in char $p$.
-      </p>
+    <div class="fragment" data-fragment-index="4" style="text-align: left;">vanishing of $K_{\mathbb{Q}}$</div>
+    
+    
+
+    <div class="fragment" data-fragment-index="1" style="text-align: center;">$\Updownarrow$</div>
+    <div></div>
+    <div></div>
+
+    <div class="fragment" data-fragment-index="1" style="text-align: center;"><span style="position: relative; display: inline-block;">pre-$k$-Du Bois<span style="position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 1em; font-size: 0.6em; font-style: italic; color: #b9801f; white-space: nowrap;">Hodge filtration</span></span></div>
+    <div class="fragment" data-fragment-index="2" style="text-align: center;">
+      <span style="position: relative; display: inline-block;">
+        $\implies$
+        <span style="position: absolute; bottom: 1.8em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2;">
+          Theorem
+        </span>
+      </span>
     </div>
-  </section>
+    <div class="fragment" data-fragment-index="2" style="text-align: left;">$K$-regularity</div>
+
+    <div class="fragment" data-fragment-index="1" style="text-align: center;">$+$</div>
+    <div></div>
+    <div></div>
+
+    <div class="fragment" data-fragment-index="1" style="text-align: center;"><span style="position: relative; display: inline-block;">condition $D_k$<span style="position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 1em; font-size: 0.6em; font-style: italic; color: #b9801f; white-space: nowrap;">weight filtration</span></span></div>
+    <div class="fragment" data-fragment-index="3" style="text-align: center;">
+      <span style="position: relative; display: inline-block;">
+        $\implies$
+        <span style="position: absolute; bottom: 1.9em; left: 50%; transform: translateX(-50%); font-size: 0.6em; color: #4a6fa5; white-space: nowrap; line-height: 1.2;">
+          Conjecture<br>(Burke-Popa-S)
+        </span>
+      </span>
+    </div>
+    <div class="fragment" data-fragment-index="3" style="text-align: left;">vanishing of $KH_{\mathbb{Q}}$</div>
+  </div>
+</section>
+
+<section style="font-size: 0.9em;">
+  <!-- Conjecture B of Burke–Popa–Shen, arXiv:2607.12672 -->
+  <div class="block theorem">
+    <div class="block-title">Conjecture (Burke-Popa-S.)</div>
+    <p>
+      Let $X$ be a complex variety of dimension $n$, and fix an integer $i > 0$.
+      If $W_{j-i}H^j(X, \mathbb{Q}) = 0$ for all $j \leq 2n-i$, then
+      \[KH_{-i}(X)_{\mathbb{Q}} = 0,\]
+      i.e. $KH_{-i}(X)$ is torsion.
+    </p>
+  </div>
+  <p>We show this is true:</p>
+  <ul>
+    <li class="fragment">in dimension $\leq 3$;</li>
+    <li class="fragment">for $i = n, n-1$, in all dimensions;</li>
+    <li class="fragment">for toric varieties and finite quotients.</li>
+  </ul>
+  <div class="block question fragment">
+    <div class="block-title">Simplest open case</div>
+    <p>When $X$ is a rational homology manifold, the conjecture predicts $KH_i(X)_{\mathbb{Q}} = 0$ for all $i < 0$.</p>
+  </div>
+</section>
+
+<section style="font-size: 0.85em;">
+  <!-- Integral results of Burke–Popa–Shen, arXiv:2607.12672v2:
+       Thm 10.1 (K_{-n}), Thm 2.10 [Bur], Rmks 2.11–2.12 -->
+  <h2>Remark: Integral $K$-theory</h2>
+  <div class="block theorem">
+    <p>
+      Let $X$ be a normal complex algebraic variety of dimension $n$. Then
+      \[K_{-n}(X) \cong \underset{\mathclap{\substack{\textcolor{#4a6fa5}{\big\uparrow} \\ \textcolor{#4a6fa5}{\text{weight } 0 \text{ part of } H^n(X, \mathbb{Z})}}}}{H^n_0(X, \mathbb{Z})} \cong H^{n-1}(\mathcal{D}(E), \mathbb{Z}).\]
+    </p>
+  </div>
+  <p class="fragment">
+    If $X$ has isolated klt type singularities, then a theorem of de Fernex&ndash;Koll&aacute;r&ndash;Xu
+    implies $\mathcal{D}(E)$ is contractible, so
+    \[K_{-n}(X) \cong H^{n-1}(\mathcal{D}(E), \mathbb{Z}) = 0.\]
+  </p>
+  <div class="block theorem fragment">
+    <div class="block-title">Theorem (Burke)</div>
+    <p>
+      If $X$ is projective of klt type, then $H^i_0(X, \mathbb{Z}) = H^i_1(X, \mathbb{Z}) = 0$ for $i > 0$.
+      In particular, $H^i(X, \mathbb{Z})$ has weights $\geq \min\{i, 2\}$.
+    </p>
+  </div>
+  <p class="fragment">
+    Results along these lines allow us to say things about integral $K$-theory.
+  </p>
+</section>
+
+<section>
+  <h2>Further questions</h2>
+  <div class="block question">
+    <p>
+      For an affine variety $X$ in char $0$: is every $K_2$-regular $X$ smooth?
+    </p>
+  </div>
+  <p>True for:</p>
+  <ul>
+    <li class="fragment">local complete intersections (S., 2025);</li>
+    <li class="fragment">toric varieties (Haesemeyer and G. Henderson-Walshe, 2026);</li>
+    <li class="fragment">finite quotients (Satriano&ndash;S., 2026);</li>
+    <li class="fragment">generic determinantal varieties (ChatGPT 6 Astra).</li>
+  </ul>
+  <div class="block question fragment">
+    <div class="block-title">Simplest open case</div>
+    <p>When $X$ is a reductive quotient.</p>
+  </div>
+</section>
+
+<section>
+  <div class="block question">
+    <p>
+      Higher Du Bois $\iff$ $K$-regularity in char 0
+    </p>
+    <p>
+      Higher $F$-injectivity $\stackrel{?}{\iff}$ $K$-regularity in char $p$
+    </p>
+    <p>
+      <strong>Motivation:</strong> Vorst's conjecture, Bass' question both open in char $p$.
+    </p>
+  </div>
+  <div class="block question fragment">
+    <div class="block-title">Vague question(s)</div>
+    <ul>
+      <li>How do other newly introduced notions (e.g. by Chen&ndash;Dirks&ndash;Olano) relate to <span style="white-space: nowrap;">$K$-theory</span>?</li>
+      <li>Any deeper connection?</li>
+    </ul>
+  </div>
 </section>

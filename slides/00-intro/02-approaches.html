@@ -1,0 +1,64 @@
+<section>
+  <h2>How do we study singularities?</h2>
+
+  <ul class="approach-goals">
+    <li>Measure the complexity of singularities</li>
+  </ul>
+
+  <div class="approach-stages">
+    <div class="surface-comparison fragment fade-out" data-fragment-index="3">
+      <div class="surface-pair fragment" data-fragment-index="0">
+        <figure>
+          <img src="/dullo.png" alt="Apple-shaped surface with a dimple at its singularity" />
+          <figcaption>$(x^2+y^2+z^2)^2=x^2+y^2$</figcaption>
+        </figure>
+        <figure>
+          <img src="/sofa.png" alt="Sofa surface with a singularity at the origin" />
+          <figcaption>$x^2+y^5+z^5=0$</figcaption>
+        </figure>
+      </div>
+      <p class="surface-question owl-question owl-hop fragment" data-fragment-index="1">Which one has milder singularity?</p>
+    </div>
+
+    <ul class="approach-goals">
+      <li class="fragment" data-fragment-index="2">Find invariants that detect the complexity of singularities</li>
+    </ul>
+
+    <div class="approach-map fragment" data-fragment-index="3">
+      <p class="perspectives">Where can these invariants come from?</p>
+
+      <div class="perspective">
+        <h3 class="hodge">Hodge theory</h3>
+        <div class="fragment" data-fragment-index="5">theory of differential forms<br>and cohomology</div>
+        <div class="fragment" data-fragment-index="6">(complex geometry)</div>
+      </div>
+
+      <div class="perspective">
+        <h3 class="ktheory">algebraic $K$-theory</h3>
+        <div class="fragment" data-fragment-index="4">theory of vector bundles</div>
+        <div class="fragment" data-fragment-index="7">(topology)</div>
+      </div>
+
+      <div class="bridge fragment" data-fragment-index="8">
+        <svg viewBox="0 0 160 16" fill="none" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+          <defs>
+            <linearGradient id="bridge-gradient" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="146" y2="0">
+              <stop stop-color="var(--slate)" />
+              <stop offset="1" stop-color="var(--crimson)" />
+            </linearGradient>
+          </defs>
+          <path pathLength="1" stroke="url(#bridge-gradient)" d="M80 8 H14" />
+          <path pathLength="1" stroke="url(#bridge-gradient)" d="M80 8 H146" />
+          <path class="bridge-head" pathLength="1" stroke="var(--slate)" d="M23.3 2.2 L14 8 L23.3 13.8" />
+          <path class="bridge-head" pathLength="1" stroke="var(--crimson)" d="M136.7 2.2 L146 8 L136.7 13.8" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p>Compare the singularities at the origin. What would we need to measure to decide which one is milder?</p>
+    <p>Both images come from Herwig Hauser’s Gallery of Algebraic Surfaces (Dullo and Sofa).</p>
+  </aside>
+</section>
