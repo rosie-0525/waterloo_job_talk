@@ -25,6 +25,10 @@ for (const path of Object.keys(modules).sort()) {
     }
     html = source.default
   }
+  // Slides refer to files in public/ as `/name.png`. Raw-imported HTML is not
+  // rewritten by Vite, so prefix the base here or those paths break when the
+  // site is served from a subpath (GitHub Pages).
+  html = html.replace(/(\s(?:src|href)=["'])\/(?!\/)/g, `$1${import.meta.env.BASE_URL}`)
   container.insertAdjacentHTML('beforeend', html)
 }
 
