@@ -118,7 +118,7 @@ function degeneration(svg) {
   }
 }
 
-// Each slide needs its own paint servers, even when the original is hidden.
+// Each copy needs its own paint servers, even when the original is hidden.
 function copyDiagram(source, prefix) {
   const svg = source.cloneNode(true)
   for (const gradient of svg.querySelectorAll('linearGradient')) {
@@ -133,56 +133,71 @@ function copyDiagram(source, prefix) {
   return svg
 }
 
+// Play `draw` from 0 to 1 when the fragment `cue` on `slide` is shown.
+function animate(deck, slide, cue, draw) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let frame
+  function settle() {
+    cancelAnimationFrame(frame)
+    draw(cue.classList.contains('visible') || deck.isPrintView() ? 1 : 0)
+  }
+  function play() {
+    if (reducedMotion.matches || !slide.classList.contains('present')) return settle()
+    cancelAnimationFrame(frame)
+    const start = performance.now()
+    function tick(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 3400))
+      draw(t * t * (3 - 2 * t))
+      if (t < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+  }
+  draw(0)
+  deck.on('ready', settle)
+  deck.on('slidechanged', event => {
+    if (event.currentSlide === slide || event.previousSlide === slide) settle()
+  })
+  deck.on('fragmentshown', event => {
+    if (event.fragments.includes(cue)) play()
+  })
+  deck.on('fragmenthidden', event => {
+    if (event.fragments.includes(cue)) settle()
+  })
+}
+
 export function installSingularityAnimations(deck) {
   const intro = document.querySelector('.why-singularities')
   if (!intro) return
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const diagrams = { contraction, degeneration }
+  const originals = {}
 
-  for (const cue of document.querySelectorAll('.singularity-examples [data-motion]')) {
-    const slide = cue.closest('section')
-    let svg = cue.parentElement.querySelector('svg')
-    if (!svg) {
-      const original = intro.querySelector('[data-motion="' + cue.dataset.motion + '"]')
-      svg = copyDiagram(original.parentElement.querySelector('svg'), 'moduli')
-      cue.before(svg)
-    }
-    const draw = diagrams[cue.dataset.motion](svg)
+  for (const cue of intro.querySelectorAll('[data-motion]')) {
+    const svg = cue.parentElement.querySelector('svg')
+    originals[cue.dataset.motion] = svg
     // Use the final frame of the introduction's contraction on the quadric slide.
     const figure = document.querySelector('.quadric-cone')
-    if (slide === intro && cue.dataset.motion === 'contraction' && figure) {
+    if (cue.dataset.motion === 'contraction' && figure) {
       const cone = copyDiagram(svg, 'quadric')
       cone.setAttribute('aria-label', 'Double cone with its singular vertex marked in red.')
       cone.setAttribute('viewBox', '45 0 345 340')
       contraction(cone)(1)
       figure.prepend(cone)
     }
-    let frame
-    function settle() {
-      cancelAnimationFrame(frame)
-      draw(cue.classList.contains('visible') || deck.isPrintView() ? 1 : 0)
+    animate(deck, intro, cue, diagrams[cue.dataset.motion](svg))
+  }
+
+  // Embed copies at placeholders such as <svg data-motion-copy="contraction">,
+  // keeping the placeholder's position and size. They play with their fragment.
+  let count = 0
+  for (const slot of document.querySelectorAll('[data-motion-copy]')) {
+    const name = slot.dataset.motionCopy
+    const copy = copyDiagram(originals[name], 'copy' + count++)
+    for (const attr of ['x', 'y', 'width', 'height']) {
+      if (slot.hasAttribute(attr)) copy.setAttribute(attr, slot.getAttribute(attr))
     }
-    function play() {
-      if (reducedMotion.matches || !slide.classList.contains('present')) return settle()
-      cancelAnimationFrame(frame)
-      const start = performance.now()
-      function tick(now) {
-        const t = Math.min(1, Math.max(0, (now - start) / 3400))
-        draw(t * t * (3 - 2 * t))
-        if (t < 1) frame = requestAnimationFrame(tick)
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    draw(0)
-    deck.on('ready', settle)
-    deck.on('slidechanged', event => {
-      if (event.currentSlide === slide || event.previousSlide === slide) settle()
-    })
-    deck.on('fragmentshown', event => {
-      if (event.fragments.includes(cue)) play()
-    })
-    deck.on('fragmenthidden', event => {
-      if (event.fragments.includes(cue)) settle()
-    })
+    copy.setAttribute('class', slot.getAttribute('class') || '')
+    slot.replaceWith(copy)
+    const cue = copy.closest('.fragment')
+    animate(deck, copy.closest('section'), cue, diagrams[name](copy))
   }
 }

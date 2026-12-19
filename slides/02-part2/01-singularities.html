@@ -1,39 +1,51 @@
 <section class="smooth-to-singular">
-  <h2>From smooth varieties to singularities</h2>
+  <svg viewBox="0 0 1000 600" width="100%" height="600px">
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+      </marker>
+    </defs>
+    <style>
+      .node-text { font-family: sans-serif; font-size: 36px; text-anchor: middle; fill: #333; }
+      .edge-text { font-family: sans-serif; font-size: 22px; text-anchor: middle; fill: #555; }
+      .squiggly-arrow { fill: none; stroke: #333; stroke-width: 3; }
+      .db-ellipse { fill: none; stroke: #00008B; stroke-width: 3; }
+      .db-text { font-family: sans-serif; font-size: 32px; fill: #00008B; text-anchor: middle; }
+    </style>
 
-  <div class="singularity-examples">
-    <figure>
-      <h3>Classification theory</h3>
-      <figcaption class="fragment" data-fragment-index="0" data-motion="contraction">
-        $E$ contracts to the vertex of the cone
-        <div class="limit-equation">$x^2+y^2=z^2.$</div>
-      </figcaption>
-    </figure>
-    <figure>
-      <h3>Compactification of moduli</h3>
-      <figcaption class="fragment" data-fragment-index="1" data-motion="degeneration">
-        A node forms at $t=0$ in the family
-        <div class="limit-equation">$y^2=(x+1)(x^2-t^2).$</div>
-      </figcaption>
-    </figure>
-  </div>
+    <!-- 1. display "smooth varieties" -->
+    <g class="fragment" data-fragment-index="1">
+      <text x="250" y="310" class="node-text">smooth varieties</text>
+    </g>
 
-  <p class="common-singularity fragment" data-fragment-index="2">
-    Both examples have <strong>Du Bois singularities</strong>.
-  </p>
+    <!-- 2. Top arrow and first "singularities" -->
+    <g class="fragment" data-fragment-index="2">
+      <line x1="400" y1="290" x2="630" y2="230" class="squiggly-arrow" marker-end="url(#arrowhead)" />
+      <!-- Rotate text to match the arrow angle roughly -->
+      <text x="500" y="220" class="edge-text" transform="rotate(-15, 500, 220)">classification theory</text>
+      <text x="500" y="250" class="edge-text" transform="rotate(-15, 500, 250)">of algebraic varieties</text>
 
-  <aside class="notes">
-    <p>The pictures show real points. We consider the singularities over the complex numbers.</p>
-    <p>In the classification of algebraic varieties, a contraction can take a smooth surface to a singular one. Here the exceptional curve E maps to the vertex of a quadric cone.</p>
-    <p>To compactify the moduli space of elliptic curves, we allow a nodal cubic with a marked point at infinity. Watch the roots −t and t merge at zero.</p>
-    <p>The surface and the curve both have ordinary double points. Their minimal exponents are 3/2 and 1, respectively. Both meet the Du Bois threshold of 1.</p>
-    <strong>Sources</strong>
-    <ul>
-      <li><a href="https://mathjiajia.github.io/pdf/MMP_Tsinghua.pdf#page=15">Lectures on Birational Geometry, §4.3, Singular quadric surface</a></li>
-      <li><a href="https://sites.math.washington.edu/~jarod/moduli-versions/moduli-1-31-23.pdf#page=220">Jarod Alper, Example 5.5.9, Nodal elliptic curves</a></li>
-      <li><a href="https://www.math.utoronto.ca/seolano/DuBoisMinExp.pdf#page=6">Mustață, Olano, Popa and Witaszek, The Du Bois complex of a hypersurface and the minimal exponent, pp. 6–7</a></li>
-    </ul>
-  </aside>
+      <text x="750" y="220" class="node-text">singularities</text>
+      <!-- Filled in from the intro slide's contraction animation. -->
+      <svg data-motion-copy="contraction" x="415" y="62" width="175" height="135"/>
+    </g>
+
+    <!-- 3. Bottom arrow and second "singularities" -->
+    <g class="fragment" data-fragment-index="3">
+      <line x1="400" y1="330" x2="630" y2="390" class="squiggly-arrow" marker-end="url(#arrowhead)" />
+      <text x="500" y="400" class="edge-text" transform="rotate(15, 500, 400)">compactification of moduli</text>
+
+      <text x="750" y="410" class="node-text">singularities</text>
+      <!-- Filled in from the intro slide's degeneration animation. -->
+      <svg data-motion-copy="degeneration" x="395" y="425" width="170" height="131"/>
+    </g>
+
+    <!-- 4. ellipse with "Du Bois singularities" -->
+    <g class="fragment" data-fragment-index="4">
+      <ellipse cx="500" cy="310" rx="460" ry="260" class="db-ellipse" />
+      <text x="950" y="60" class="db-text" style="text-anchor: end;">Du Bois singularities</text>
+    </g>
+  </svg>
 </section>
 <section>
 <svg viewBox="-100 -50 1200 600" width="120%" height="600px" style="margin-left: -10%;">
