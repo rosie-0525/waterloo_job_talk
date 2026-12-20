@@ -1,100 +1,124 @@
 <section class="smooth-to-singular">
-  <svg viewBox="0 0 1000 600" width="100%" height="600px">
+  <svg viewBox="0 0 1000 600" width="100%" height="600px" style="overflow: visible;">
     <defs>
       <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
         <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
       </marker>
+      <!-- Soft blue wash, deepening toward the edge of the Du Bois ellipse. -->
+      <radialGradient id="du-bois-wash" cx="500" cy="310" r="525" gradientUnits="userSpaceOnUse"
+        gradientTransform="translate(500 310) scale(1 0.571) translate(-500 -310)">
+        <stop offset=".35" stop-color="#4a6fa5" stop-opacity=".025"/>
+        <stop offset="1" stop-color="#4a6fa5" stop-opacity=".13"/>
+      </radialGradient>
+      <!-- The nested ellipses share a lighter version of the Du Bois wash;
+           stacked, they deepen toward the most special classes in the middle. -->
+      <radialGradient id="db-nest-wash">
+        <stop offset=".35" stop-color="#4a6fa5" stop-opacity=".02"/>
+        <stop offset="1" stop-color="#4a6fa5" stop-opacity=".11"/>
+      </radialGradient>
     </defs>
     <style>
-      .node-text { font-family: sans-serif; font-size: 36px; text-anchor: middle; fill: #333; }
-      .edge-text { font-family: sans-serif; font-size: 22px; text-anchor: middle; fill: #555; }
+      .node-text { font-family: var(--r-main-font); font-size: 34px; font-weight: 600; text-anchor: middle; fill: #333; }
+      .edge-text { font-family: var(--r-main-font); font-size: 21px; font-style: italic; text-anchor: middle; fill: #555; }
       .squiggly-arrow { fill: none; stroke: #333; stroke-width: 3; }
-      .db-ellipse { fill: none; stroke: #00008B; stroke-width: 3; }
-      .db-text { font-family: sans-serif; font-size: 32px; fill: #00008B; text-anchor: middle; }
+      .db-ellipse { stroke: #00008B; stroke-width: 3; }
+      .db-text { font-family: var(--r-main-font); font-size: 30px; font-weight: 600; letter-spacing: 0.02em; fill: #00008B; }
+      /* Labels inside the small animation copies would otherwise be too small to read. */
+      .smooth-to-singular .motion-copy text { font-size: 34px; }
+      /* Shown once the animation in the same fragment has finished. */
+      .smooth-to-singular .motion-end { opacity: 0; transition: opacity 0.5s; }
+      .smooth-to-singular .motion-done .motion-end { opacity: 1; }
+      .db-nest ellipse { fill: url(#db-nest-wash); stroke-width: 2.5; }
+      .db-nest .blue { stroke: #00008B; }
+      .db-nest .red { stroke: #8B0000; }
+      .db-nest text { font-family: var(--r-main-font); font-size: 28px; font-weight: 600; letter-spacing: 0.02em; text-anchor: middle; }
+      .db-nest .blue-text { fill: #00008B; }
+      .db-nest .red-text { fill: #8B0000; }
+      /* Let the diagram fade away slowly while the Du Bois region stays. */
+      .reveal .slides section.smooth-to-singular .fragment.diagram { transition-duration: 0.9s; }
     </style>
 
-    <!-- 1. display "smooth varieties" -->
-    <g class="fragment" data-fragment-index="1">
-      <text x="250" y="310" class="node-text">smooth varieties</text>
+    <!-- 6. ellipse with "Du Bois singularities" (drawn first so its fill sits behind the diagram) -->
+    <g class="fragment" data-fragment-index="6">
+      <ellipse cx="500" cy="310" rx="525" ry="300" class="db-ellipse" fill="url(#du-bois-wash)" />
+      <text x="1005" y="-2" class="db-text" style="text-anchor: end;">Du Bois singularities</text>
+      <!-- Fades away with the diagram at step 7. -->
+      <text x="1005" y="26" text-anchor="end" font-size="20" fill="#686868" class="fragment fade-out diagram" data-fragment-index="7">(by theorems of Kollár–Kovács)</text>
     </g>
 
-    <!-- 2. Top arrow and first "singularities" -->
-    <g class="fragment" data-fragment-index="2">
-      <line x1="400" y1="290" x2="630" y2="230" class="squiggly-arrow" marker-end="url(#arrowhead)" />
-      <!-- Rotate text to match the arrow angle roughly -->
-      <text x="500" y="220" class="edge-text" transform="rotate(-15, 500, 220)">classification theory</text>
-      <text x="500" y="250" class="edge-text" transform="rotate(-15, 500, 250)">of algebraic varieties</text>
+    <!-- 7. Everything but the Du Bois region fades away, ready for the classes inside it. -->
+    <g class="fragment fade-out diagram" data-fragment-index="7">
+      <!-- 1. display "smooth varieties" -->
+      <g class="fragment" data-fragment-index="1">
+        <text x="250" y="310" class="node-text">smooth varieties</text>
+      </g>
 
-      <text x="750" y="220" class="node-text">singularities</text>
-      <!-- Filled in from the intro slide's contraction animation. -->
-      <svg data-motion-copy="contraction" x="415" y="62" width="175" height="135"/>
+      <!-- 2. Top arrow with its label -->
+      <g class="fragment" data-fragment-index="2">
+        <line x1="400" y1="290" x2="630" y2="230" class="squiggly-arrow" marker-end="url(#arrowhead)" />
+        <!-- Rotate text to match the arrow angle roughly -->
+        <text x="500" y="238" class="edge-text" transform="rotate(-15, 500, 238)">minimal model program</text>
+      </g>
+
+      <!-- 3. Contraction animation; "singularities" appears when it ends -->
+      <g class="fragment" data-fragment-index="3">
+        <!-- Filled in from the intro slide's contraction animation. -->
+        <svg class="motion-copy" data-motion-copy="contraction" x="415" y="62" width="175" height="135"/>
+        <text x="750" y="220" class="node-text motion-end">singularities</text>
+      </g>
+
+      <!-- 4. Bottom arrow with its label -->
+      <g class="fragment" data-fragment-index="4">
+        <line x1="400" y1="330" x2="630" y2="390" class="squiggly-arrow" marker-end="url(#arrowhead)" />
+        <text x="500" y="400" class="edge-text" transform="rotate(15, 500, 400)">compactification of moduli</text>
+      </g>
+
+      <!-- 5. Degeneration animation; "singularities" appears when it ends -->
+      <g class="fragment" data-fragment-index="5">
+        <!-- Filled in from the intro slide's degeneration animation. -->
+        <svg class="motion-copy" data-motion-copy="degeneration" x="395" y="425" width="170" height="131"/>
+        <text x="750" y="410" class="node-text motion-end">singularities</text>
+      </g>
     </g>
 
-    <!-- 3. Bottom arrow and second "singularities" -->
-    <g class="fragment" data-fragment-index="3">
-      <line x1="400" y1="330" x2="630" y2="390" class="squiggly-arrow" marker-end="url(#arrowhead)" />
-      <text x="500" y="400" class="edge-text" transform="rotate(15, 500, 400)">compactification of moduli</text>
+    <!-- 8-14. Finer classes inside the Du Bois region, then examples.
+         The ellipses shift toward the lower left so that their labels lie on one
+         line running from "Du Bois singularities" down to "smooth". -->
+    <g class="db-nest">
+      <g class="fragment" data-fragment-index="8">
+        <ellipse cx="450" cy="335" rx="380" ry="230" class="red" />
+        <text x="587" y="186" class="red-text">rational</text>
+      </g>
 
-      <text x="750" y="410" class="node-text">singularities</text>
-      <!-- Filled in from the intro slide's degeneration animation. -->
-      <svg data-motion-copy="degeneration" x="395" y="425" width="170" height="131"/>
+      <g class="fragment" data-fragment-index="9">
+        <ellipse cx="395" cy="355" rx="260" ry="160" class="blue" />
+        <text x="486" y="258" class="blue-text">1-Du Bois</text>
+      </g>
+
+      <g class="fragment" data-fragment-index="10">
+        <ellipse cx="345" cy="372" rx="180" ry="108" class="red" />
+        <text x="389" y="326" class="red-text">1-rational</text>
+        <text x="350" y="352" class="blue-text">…</text>
+      </g>
+
+      <g class="fragment" data-fragment-index="11">
+        <ellipse cx="290" cy="388" rx="78" ry="40" class="blue" />
+        <text x="290" y="397" class="blue-text">smooth</text>
+      </g>
+
+      <!-- Examples in one row, right to left: outside Du Bois; Du Bois but not rational;
+           rational but not 1-Du Bois. The sofa sits just past the Du Bois ellipse. -->
+      <g class="fragment" data-fragment-index="12">
+        <image href="/sofa.png" x="1010" y="335" width="140" height="140" style="mix-blend-mode: multiply;" />
+      </g>
+
+      <g class="fragment" data-fragment-index="13">
+        <image href="/dullo.png" x="840" y="335" width="140" height="140" style="mix-blend-mode: multiply;" />
+      </g>
+
+      <g class="fragment" data-fragment-index="14">
+        <image href="/fanfare.png" x="652" y="335" width="140" height="140" style="mix-blend-mode: multiply;" />
+      </g>
     </g>
-
-    <!-- 4. ellipse with "Du Bois singularities" -->
-    <g class="fragment" data-fragment-index="4">
-      <ellipse cx="500" cy="310" rx="460" ry="260" class="db-ellipse" />
-      <text x="950" y="60" class="db-text" style="text-anchor: end;">Du Bois singularities</text>
-    </g>
-  </svg>
-</section>
-<section>
-<svg viewBox="-100 -50 1200 600" width="120%" height="600px" style="margin-left: -10%;">
-  <style>
-    .blue { stroke: #00008B; fill: none; stroke-width: 2; }
-    .red { stroke: #8B0000; fill: none; stroke-width: 2; }
-    .blue-text { fill: #00008B; font-family: sans-serif; font-size: 24px; }
-    .red-text { fill: #8B0000; font-family: sans-serif; font-size: 24px; }
-    .orange-text { fill: #D2691E; font-family: sans-serif; font-size: 20px; }
-    .dot { fill: #D2691E; }
-  </style>
-
-  <!-- Ellipses -->
-  <g class="fragment" data-fragment-index="1">
-    <ellipse cx="500" cy="250" rx="540" ry="264" class="blue" />
-    <text x="100" y="50" class="blue-text">Du Bois</text>
-  </g>
-
-  <g class="fragment" data-fragment-index="2">
-    <ellipse cx="520" cy="250" rx="360" ry="192" class="red" />
-    <text x="220" y="120" class="red-text">rational</text>
-  </g>
-
-  <g class="fragment" data-fragment-index="3">
-    <ellipse cx="570" cy="250" rx="240" ry="120" class="blue" />
-    <text x="320" y="180" class="blue-text">1-Du Bois</text>
-  </g>
-
-  <g class="fragment" data-fragment-index="4">
-    <ellipse cx="600" cy="250" rx="150" ry="70" class="red" />
-    <text x="420" y="220" class="red-text">1-rational</text>
-    <text x="540" y="255" class="blue-text">...</text>
-  </g>
-
-  <g class="fragment" data-fragment-index="5">
-    <ellipse cx="640" cy="250" rx="72" ry="40" class="blue" />
-    <text x="645" y="255" class="blue-text">smooth</text>
-  </g>
-
-  <g class="fragment" data-fragment-index="6">
-    <image href="/sofa.png" x="-120" y="350" width="140" height="140" style="mix-blend-mode: multiply;" />
-  </g>
-
-  <g class="fragment" data-fragment-index="7">
-    <image href="/dullo.png" x="15" y="220" width="140" height="140" style="mix-blend-mode: multiply;" />
-  </g>
-
-  <g class="fragment" data-fragment-index="8">
-    <image href="/fanfare.png" x="180" y="220" width="140" height="140" style="mix-blend-mode: multiply;" />
-  </g>
   </svg>
 </section>

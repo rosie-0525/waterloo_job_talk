@@ -2678,3 +2678,23 @@ html:not(.print-pdf) .reveal .note-owl-line.fragment.visible .note-owl-eyes   { 
   92%            { transform: scaleY(0.08); }
   96%, 100%      { transform: none; }
 }
+
+/* ── Higher singularities for lci (Part II): fit both definitions ── */
+
+.reveal .lci-definitions .forms-row {
+  margin: 0.5em 0 0.3em;
+  line-height: 1.35;
+}
+
+.reveal .lci-definitions .block {
+  margin: 0.6rem 0;
+  padding-block: 0.6rem;
+}
+
+.reveal .slides .lci-definitions .block p {
+  margin-block: 0.3rem;
+}
+
+.reveal .lci-definitions .katex-display {
+  margin: 0.5rem 0;
+}

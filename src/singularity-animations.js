@@ -134,7 +134,12 @@ function copyDiagram(source, prefix) {
 }
 
 // Play `draw` from 0 to 1 when the fragment `cue` on `slide` is shown.
-function animate(deck, slide, cue, draw) {
+// While the final frame is showing, `cue` has the class `motion-done`.
+function animate(deck, slide, cue, drawFrame) {
+  function draw(progress) {
+    drawFrame(progress)
+    cue.classList.toggle('motion-done', progress === 1)
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   let frame
   function settle() {
